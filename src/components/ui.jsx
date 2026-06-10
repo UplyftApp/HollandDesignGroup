@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { ArrowRight, Clock, Menu, X } from "lucide-react";
-import { ORANGE, CYAN, EASE, CAL_URL, TZ } from "../lib/brand.js";
+import { ORANGE, EASE, CAL_URL, TZ } from "../lib/brand.js";
 
 /* ============================================================
    Reusable UI islands for the HDG site.
@@ -55,12 +56,10 @@ export function MetalButton({ children, href = CAL_URL }) {
       style={{ fontSize: 13, fontWeight: 500,
         background: "linear-gradient(115deg, #26262c 0%, #4b4b56 45%, #1b1b20 100%)",
         boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.5), 0 10px 24px -12px rgba(20,20,26,0.55)" }}>
-      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"
-        style={{ background: "linear-gradient(105deg, transparent 33%, rgba(242,101,34,0.30) 47%, rgba(255,255,255,0.55) 50%, rgba(87,215,255,0.30) 53%, transparent 67%)", transitionTimingFunction: EASE }} />
       <span className="pointer-events-none absolute inset-0 rounded-full p-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: `linear-gradient(115deg, ${ORANGE}, ${CYAN})`,
+        style={{ background: ORANGE,
           WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude",
-          boxShadow: `0 0 16px -3px ${ORANGE}, 0 0 16px -3px ${CYAN}` }} />
+          boxShadow: `0 0 16px -3px ${ORANGE}` }} />
       <RollText>{children}</RollText>
       <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
         <ArrowRight size={14} className="text-gray-900" />
@@ -72,13 +71,11 @@ export function MetalButton({ children, href = CAL_URL }) {
 export function NeonButton({ children, href = "#work" }) {
   return (
     <a href={href}
-      className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-shadow duration-500"
+      className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-[border-color,box-shadow] duration-500"
       style={{ fontSize: 13, fontWeight: 500, color: "#16161a", borderColor: "rgba(22,22,26,0.18)",
         background: "rgba(255,255,255,0.55)", backdropFilter: "blur(8px)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
-      onMouseEnter={(e) => (e.currentTarget.style.boxShadow = `0 0 0 1px ${ORANGE}99, 0 8px 28px -10px ${ORANGE}73`)}
-      onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "0 0 0 rgba(242,101,34,0)")}>
-      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"
-        style={{ background: "linear-gradient(105deg, transparent 38%, rgba(242,101,34,0.35) 50%, transparent 62%)", transitionTimingFunction: EASE }} />
+      onMouseEnter={(e) => { e.currentTarget.style.borderColor = ORANGE; e.currentTarget.style.boxShadow = `0 6px 24px -8px ${ORANGE}66`; }}
+      onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(22,22,26,0.18)"; e.currentTarget.style.boxShadow = "0 0 0 rgba(242,101,34,0)"; }}>
       <RollText>{children}</RollText>
       <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
         <ArrowRight size={14} className="text-white" />
@@ -99,19 +96,45 @@ export function ClockPill() {
   return <span className="flex items-center gap-1.5 text-gray-600" style={{ fontSize: 13 }}><Clock size={14} /> {time} in Oregon</span>;
 }
 
-/* Full nav with mobile sheet — one island so menu state stays self-contained */
-export function Nav({ links = ["Work", "Services", "Studio", "Contact"] }) {
+/* Site nav links — real page routes (the pages themselves come in a later step). */
+const NAV_LINKS = [
+  { label: "Work", href: "/work" },
+  { label: "Services", href: "/services" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+/* Is `href` the active route for the current pathname? Matches the route and any nested page. */
+function routeActive(currentPath, href) {
+  if (href === "/") return currentPath === "/";
+  return currentPath === href || currentPath.startsWith(href + "/");
+}
+
+/* Full nav with mobile sheet — one island so menu state stays self-contained.
+   `currentPath` comes from Astro.url.pathname (via SiteHeader) to drive active states. */
+export function Nav({ currentPath = "/" }) {
   const [open, setOpen] = useState(false);
   return (
     <>
       <nav className="flex items-center justify-between rounded-full bg-white"
         style={{ padding: 5, boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 12px 32px -20px rgba(20,20,26,0.35)" }}>
         <div className="flex items-center gap-6">
-          <a href="#top" className="flex items-center justify-center w-11 h-11 rounded-full bg-gray-900"><HMark size={26} stroke="#fff" /></a>
+          <a href="/" aria-label="Holland Design Group — home" className="flex items-center justify-center w-11 h-11 rounded-full bg-gray-900"><HMark size={26} stroke="#fff" /></a>
           <div className="hidden md:flex items-center gap-6">
-            {links.map((l) => (
-              <a key={l} href={`#${l.toLowerCase()}`} className="text-gray-900 hover:text-gray-500 transition-colors duration-300" style={{ fontSize: 14 }}>{l}</a>
-            ))}
+            {NAV_LINKS.map((l) => {
+              const active = routeActive(currentPath, l.href);
+              return (
+                <a key={l.href} href={l.href} aria-current={active ? "page" : undefined}
+                  className={`group/nav relative inline-block transition-colors duration-300 ${active ? "text-gray-900" : "text-gray-500 hover:text-gray-900"}`}
+                  style={{ fontSize: 14 }}>
+                  {l.label}
+                  {/* Orange underline: static for the active link; draws left→right on hover for the rest. */}
+                  <span aria-hidden="true"
+                    className={`absolute left-0 block h-[2px] w-full origin-left transition-transform duration-300 ${active ? "scale-x-100" : "scale-x-0 group-hover/nav:scale-x-100"}`}
+                    style={{ bottom: -4, background: ORANGE, transitionTimingFunction: EASE }} />
+                </a>
+              );
+            })}
           </div>
         </div>
         <div className="hidden md:flex items-center gap-5 pr-1">
@@ -124,9 +147,9 @@ export function Nav({ links = ["Work", "Services", "Studio", "Contact"] }) {
         </button>
       </nav>
 
-      {open && (
-        <div className="fixed inset-0 z-50 flex flex-col justify-end">
-          <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+      {open && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[100] flex flex-col justify-end">
+          <div className="absolute inset-0 bg-black/80" onClick={() => setOpen(false)} />
           <div className="relative bg-white rounded-2xl mx-3 mb-3 p-6" style={{ animation: "sheetUp 0.5s cubic-bezier(0.32,0.72,0,1)" }}>
             <style>{`@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
             <div className="flex items-center justify-between mb-8">
@@ -134,13 +157,19 @@ export function Nav({ links = ["Work", "Services", "Studio", "Contact"] }) {
               <button onClick={() => setOpen(false)} className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-900 text-white" aria-label="Close menu"><X size={16} /></button>
             </div>
             <div className="flex flex-col gap-4 mb-8">
-              {links.map((l) => (
-                <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)} className="font-medium" style={{ fontSize: 28 }}>{l}</a>
-              ))}
+              {NAV_LINKS.map((l) => {
+                const active = routeActive(currentPath, l.href);
+                return (
+                  <a key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined}
+                    className={`font-medium ${active ? "text-gray-900" : "text-gray-400"}`}
+                    style={{ fontSize: 28, ...(active ? { textDecoration: "underline", textUnderlineOffset: 6, textDecorationColor: ORANGE, textDecorationThickness: 2 } : {}) }}>{l.label}</a>
+                );
+              })}
             </div>
             <MetalButton>Book a strategy call</MetalButton>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </>
   );

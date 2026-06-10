@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import MercuryHero from "../components/MercuryHero.jsx";
-import { Nav, MetalButton, NeonButton, EngagementTiers } from "../components/ui.jsx";
+import { MetalButton, NeonButton, EngagementTiers } from "../components/ui.jsx";
 import { getContent } from "../lib/content.js";
 
 const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await getContent();
@@ -12,10 +12,6 @@ const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await 
   <header class="relative flex flex-col" style="min-height:100vh">
     <div class="absolute inset-0 z-10">
       <MercuryHero client:load />
-    </div>
-
-    <div class="relative z-20 w-full mx-auto p-2 sm:p-3 max-w-content">
-      <Nav client:load />
     </div>
 
     <div class="flex-1"></div>
@@ -128,13 +124,9 @@ const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await 
         <br class="hidden sm:block" /><span class="sm:hidden"> </span>
         We'll map the fastest route to ship it.
       </h2>
-      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 mb-20 sm:mb-28" style="pointer-events:auto">
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 pb-4" style="pointer-events:auto">
         <MetalButton client:visible>Book a strategy call</MetalButton>
         <a href="mailto:hello@hollanddesigngroup.com" class="text-gray-400 hover:text-white transition-colors duration-300" style="font-size:14px">hello@hollanddesigngroup.com</a>
-      </div>
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t pt-6" style="border-color:rgba(255,255,255,0.12)">
-        <p class="text-gray-500" style="font-size:12px">© 2026 Holland Design Group · Holland Enterprises, LLC</p>
-        <p class="font-mono text-gray-600 uppercase tracking-widest" style="font-size:10px">Corvallis, Oregon</p>
       </div>
     </div>
   </section>

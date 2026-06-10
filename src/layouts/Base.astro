@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
+import SiteHeader from "../components/SiteHeader.astro";
+import SiteFooter from "../components/SiteFooter.astro";
 
 const {
   title = "Holland Design Group — Premium Shopify & SaaS Design",
@@ -27,7 +29,9 @@ const {
 
     <ClientRouter />
   </head>
-  <body class="min-h-screen text-gray-900 antialiased" style="background:#F1F1EF" id="top">
+  <body class="relative min-h-screen text-gray-900 antialiased" style="background:#F1F1EF" id="top">
+    <SiteHeader />
     <slot />
+    <SiteFooter />
   </body>
 </html>
