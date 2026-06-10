@@ -1,0 +1,205 @@
+import React, { useEffect, useRef, useState } from "react";
+import { ArrowRight, Clock, Menu, X } from "lucide-react";
+import { ORANGE, CYAN, EASE, CAL_URL, TZ } from "../lib/brand.js";
+
+/* ============================================================
+   Reusable UI islands for the HDG site.
+   Hydrate these from .astro pages with client:load / client:visible.
+   ============================================================ */
+
+/* Traced H outline — single closed path so the orange runs the whole letter */
+export const H_PATH =
+  "M 16 92 Q 13 92 13 89 L 13 12 Q 13 9 15.68 10.34 L 35.21 20.11 Q 37 21 37 23 L 37 34 Q 37 42 45 42 L 55 42 Q 63 42 63 34 L 63 23 Q 63 21 64.79 20.11 L 84.32 10.34 Q 87 9 87 12 L 87 89 Q 87 92 84 92 L 66 92 Q 63 92 63 89 L 63 66 Q 63 58 55 58 L 45 58 Q 37 58 37 66 L 37 89 Q 37 92 34 92 Z";
+
+export function HMark({ size = 40, stroke = "#fff", trace = true }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const p = ref.current;
+    if (!p) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const len = p.getTotalLength();
+    const dash = len * 0.14;
+    p.style.strokeDasharray = `${dash} ${len - dash}`;
+    const anim = p.animate(
+      [{ strokeDashoffset: 0 }, { strokeDashoffset: -len }],
+      { duration: 4200, iterations: Infinity, easing: "linear" }
+    );
+    return () => anim.cancel();
+  }, []);
+  return (
+    <svg width={size} height={size} viewBox="0 0 100 100" aria-label="Holland Design Group">
+      <path d={H_PATH} fill="none" stroke={stroke} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+      {trace && (
+        <path ref={ref} d={H_PATH} fill="none" stroke={ORANGE} strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round"
+          style={{ filter: "drop-shadow(0 0 3px rgba(242,101,34,0.6))" }} />
+      )}
+    </svg>
+  );
+}
+
+function RollText({ children }) {
+  return (
+    <span className="relative block overflow-hidden" style={{ height: 20, lineHeight: "20px" }}>
+      <span className="flex flex-col transition-transform duration-500 group-hover:-translate-y-1/2" style={{ transitionTimingFunction: EASE }}>
+        <span>{children}</span>
+        <span>{children}</span>
+      </span>
+    </span>
+  );
+}
+
+export function MetalButton({ children, href = CAL_URL }) {
+  return (
+    <a href={href}
+      className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 text-white overflow-hidden"
+      style={{ fontSize: 13, fontWeight: 500,
+        background: "linear-gradient(115deg, #26262c 0%, #4b4b56 45%, #1b1b20 100%)",
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.5), 0 10px 24px -12px rgba(20,20,26,0.55)" }}>
+      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+        style={{ background: "linear-gradient(105deg, transparent 33%, rgba(242,101,34,0.30) 47%, rgba(255,255,255,0.55) 50%, rgba(87,215,255,0.30) 53%, transparent 67%)", transitionTimingFunction: EASE }} />
+      <span className="pointer-events-none absolute inset-0 rounded-full p-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        style={{ background: `linear-gradient(115deg, ${ORANGE}, ${CYAN})`,
+          WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude",
+          boxShadow: `0 0 16px -3px ${ORANGE}, 0 0 16px -3px ${CYAN}` }} />
+      <RollText>{children}</RollText>
+      <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
+        <ArrowRight size={14} className="text-gray-900" />
+      </span>
+    </a>
+  );
+}
+
+export function NeonButton({ children, href = "#work" }) {
+  return (
+    <a href={href}
+      className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-shadow duration-500"
+      style={{ fontSize: 13, fontWeight: 500, color: "#16161a", borderColor: "rgba(22,22,26,0.18)",
+        background: "rgba(255,255,255,0.55)", backdropFilter: "blur(8px)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
+      onMouseEnter={(e) => (e.currentTarget.style.boxShadow = `0 0 0 1px ${ORANGE}99, 0 8px 28px -10px ${ORANGE}73`)}
+      onMouseLeave={(e) => (e.currentTarget.style.boxShadow = "0 0 0 rgba(242,101,34,0)")}>
+      <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700"
+        style={{ background: "linear-gradient(105deg, transparent 38%, rgba(242,101,34,0.35) 50%, transparent 62%)", transitionTimingFunction: EASE }} />
+      <RollText>{children}</RollText>
+      <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
+        <ArrowRight size={14} className="text-white" />
+      </span>
+    </a>
+  );
+}
+
+/* Live clock pill for the nav */
+export function ClockPill() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const tick = () => setTime(new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }));
+    tick();
+    const id = setInterval(tick, 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <span className="flex items-center gap-1.5 text-gray-600" style={{ fontSize: 13 }}><Clock size={14} /> {time} in Oregon</span>;
+}
+
+/* Full nav with mobile sheet — one island so menu state stays self-contained */
+export function Nav({ links = ["Work", "Services", "Studio", "Contact"] }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <>
+      <nav className="flex items-center justify-between rounded-full bg-white"
+        style={{ padding: 5, boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 12px 32px -20px rgba(20,20,26,0.35)" }}>
+        <div className="flex items-center gap-6">
+          <a href="#top" className="flex items-center justify-center w-11 h-11 rounded-full bg-gray-900"><HMark size={26} stroke="#fff" /></a>
+          <div className="hidden md:flex items-center gap-6">
+            {links.map((l) => (
+              <a key={l} href={`#${l.toLowerCase()}`} className="text-gray-900 hover:text-gray-500 transition-colors duration-300" style={{ fontSize: 14 }}>{l}</a>
+            ))}
+          </div>
+        </div>
+        <div className="hidden md:flex items-center gap-5 pr-1">
+          <span className="hidden lg:block text-gray-600" style={{ fontSize: 13 }}>Booking projects for Q3 2026</span>
+          <ClockPill />
+          <MetalButton>Book a strategy call</MetalButton>
+        </div>
+        <button onClick={() => setOpen(true)} className="md:hidden flex items-center gap-2 rounded-full bg-gray-900 text-white px-4 py-2.5" style={{ fontSize: 13 }} aria-label="Open menu">
+          <Menu size={15} /> Menu
+        </button>
+      </nav>
+
+      {open && (
+        <div className="fixed inset-0 z-50 flex flex-col justify-end">
+          <div className="absolute inset-0 bg-black/60" onClick={() => setOpen(false)} />
+          <div className="relative bg-white rounded-2xl mx-3 mb-3 p-6" style={{ animation: "sheetUp 0.5s cubic-bezier(0.32,0.72,0,1)" }}>
+            <style>{`@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
+            <div className="flex items-center justify-between mb-8">
+              <ClockPill />
+              <button onClick={() => setOpen(false)} className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-900 text-white" aria-label="Close menu"><X size={16} /></button>
+            </div>
+            <div className="flex flex-col gap-4 mb-8">
+              {links.map((l) => (
+                <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setOpen(false)} className="font-medium" style={{ fontSize: 28 }}>{l}</a>
+              ))}
+            </div>
+            <MetalButton>Book a strategy call</MetalButton>
+          </div>
+        </div>
+      )}
+    </>
+  );
+}
+
+/* Engagement toggle (retainer <-> credits) — interactive island */
+export function EngagementTiers({ retainer, credits, creditMenu }) {
+  const [mode, setMode] = useState("retainer");
+  const tiers = mode === "retainer" ? retainer : credits;
+  return (
+    <div>
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-8 sm:mb-10">
+        <h3 className="font-medium" style={{ fontSize: "clamp(1.3rem, 3vw, 2rem)", letterSpacing: "-0.02em" }}>Ways to work together</h3>
+        <div className="inline-flex self-start rounded-full bg-white p-1" style={{ border: "1px solid rgba(20,20,26,0.1)" }}>
+          {[["retainer", "Monthly retainer"], ["credits", "Credit packs"]].map(([key, label]) => (
+            <button key={key} onClick={() => setMode(key)} className="rounded-full px-4 py-2 font-medium transition-colors duration-300"
+              style={{ fontSize: 13, background: mode === key ? "#16161a" : "transparent", color: mode === key ? "#fff" : "#16161a" }}>{label}</button>
+          ))}
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        {tiers.map((t) => (
+          <div key={t.name} className="relative rounded-2xl p-7 flex flex-col"
+            style={t.featured
+              ? { background: "linear-gradient(150deg, #1d1d22 0%, #34343e 55%, #17171b 100%)", color: "#fff", boxShadow: "inset 0 1px 0 rgba(255,255,255,0.16), 0 30px 60px -30px rgba(20,20,26,0.6)" }
+              : { background: "rgba(255,255,255,0.7)", backdropFilter: "blur(10px)", border: "1px solid rgba(20,20,26,0.08)" }}>
+            {t.featured && (
+              <span className="absolute top-5 right-5 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest"
+                style={{ fontSize: 9, background: "rgba(242,101,34,0.15)", color: ORANGE, border: "1px solid rgba(242,101,34,0.45)" }}>Most booked</span>
+            )}
+            <p className="font-mono uppercase tracking-widest mb-4" style={{ fontSize: 11, opacity: 0.6 }}>{t.name}</p>
+            <p className="mb-1"><span className="font-medium" style={{ fontSize: 34, letterSpacing: "-0.02em" }}>{t.price}</span><span style={{ fontSize: 13, opacity: 0.55 }}> {t.unit}</span></p>
+            <p className="mb-6" style={{ fontSize: 13, lineHeight: 1.6, opacity: 0.75 }}>{t.blurb}</p>
+            <ul className="flex flex-col gap-2.5 mb-8" style={{ fontSize: 13 }}>
+              {t.features.map((f) => (
+                <li key={f} className="flex items-start gap-2.5">
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: t.featured ? ORANGE : "#16161a" }} />
+                  <span style={{ opacity: 0.85 }}>{f}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-auto">{t.featured ? <MetalButton>Book a call</MetalButton> : <NeonButton href={CAL_URL}>Book a call</NeonButton>}</div>
+          </div>
+        ))}
+      </div>
+
+      {mode === "credits" && creditMenu && (
+        <div className="mt-8 rounded-2xl bg-white p-6" style={{ border: "1px solid rgba(20,20,26,0.08)" }}>
+          <p className="font-mono uppercase tracking-widest text-gray-500 mb-4" style={{ fontSize: 10 }}>What credits buy</p>
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            {creditMenu.map(([item, cost]) => (
+              <div key={item} className="flex items-baseline justify-between gap-3 border-b pb-2" style={{ borderColor: "rgba(20,20,26,0.08)" }}>
+                <span style={{ fontSize: 13 }}>{item}</span><span className="font-mono text-gray-500" style={{ fontSize: 11 }}>{cost}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

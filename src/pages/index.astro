@@ -1,0 +1,141 @@
+---
+import Base from "../layouts/Base.astro";
+import MercuryHero from "../components/MercuryHero.jsx";
+import { Nav, MetalButton, NeonButton, EngagementTiers } from "../components/ui.jsx";
+import { getContent } from "../lib/content.js";
+
+const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await getContent();
+---
+
+<Base>
+  <!-- ================= HERO ================= -->
+  <header class="relative flex flex-col" style="min-height:100vh">
+    <div class="absolute inset-0 z-10">
+      <MercuryHero client:load />
+    </div>
+
+    <div class="relative z-20 w-full mx-auto p-2 sm:p-3 max-w-content">
+      <Nav client:load />
+    </div>
+
+    <div class="flex-1"></div>
+
+    <div class="relative z-20 w-full mx-auto px-5 sm:px-8 lg:px-12 pb-14 sm:pb-16 lg:pb-20 max-w-content" style="pointer-events:none">
+      <p class="font-mono uppercase tracking-widest mb-5 sm:mb-8 text-gray-700" style="font-size:11px">Holland Design Group</p>
+      <h1 class="font-medium text-gray-900" style="font-size:clamp(2rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">
+        Premium Shopify and SaaS design,
+        <br class="hidden sm:block" /><span class="sm:hidden"> </span>
+        engineered with crisp lines
+        <br class="hidden sm:block" /><span class="sm:hidden"> </span>
+        and fluid motion.
+      </h1>
+      <div class="mt-8 sm:mt-12 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5" style="pointer-events:auto">
+        <MetalButton client:visible>Start a project</MetalButton>
+        <NeonButton client:visible href="#services">View engagement options</NeonButton>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= STUDIO ================= -->
+  <section id="studio" class="bg-white overflow-hidden pt-16 sm:pt-20 lg:pt-32 pb-12 sm:pb-16 lg:pb-24">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
+        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gray-900 text-white font-semibold" style="font-size:11px">1</span>
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">The studio</span>
+      </div>
+      <h2 class="font-medium text-gray-900 mb-12 sm:mb-16 lg:mb-24" style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">
+        Strategy-led design for brands
+        <br class="hidden sm:block" /><span class="sm:hidden"> </span>
+        that compete on craft.
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-end">
+        <div class="clay-frame" style="aspect-ratio:438/346"><div class="inner" style="background:linear-gradient(135deg,#1c2230,#2e4a5e)"></div></div>
+        <div class="flex flex-col gap-8 self-start">
+          <p class="font-medium text-gray-900" style="font-size:17px;line-height:1.65">
+            HDG pairs ecommerce strategy with senior-level execution. One studio, from research and
+            positioning through design systems and dev-ready handoff — without agency overhead.
+          </p>
+          <div><NeonButton client:visible href="#contact">About the studio</NeonButton></div>
+        </div>
+        <div class="clay-frame" style="aspect-ratio:3/2"><div class="inner" style="background:linear-gradient(135deg,#16161a,#2c2c36)"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= SERVICES + ENGAGEMENT ================= -->
+  <section id="services" class="pt-16 sm:pt-20 lg:pt-28 pb-16 sm:pb-20 lg:pb-28" style="background:#EBEBE8">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
+        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gray-900 text-white font-semibold" style="font-size:11px">2</span>
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Services &amp; engagement</span>
+      </div>
+      <h2 class="font-medium text-gray-900 mb-10 sm:mb-14" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">What we build</h2>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-16 sm:mb-20">
+        {services.map((s) => (
+          <div class="group relative overflow-hidden rounded-2xl bg-white p-6 transition-shadow duration-500" style="border:1px solid rgba(20,20,26,0.07);box-shadow:0 1px 2px rgba(20,20,26,0.05)">
+            <span class="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" style="background:linear-gradient(105deg,transparent 38%,rgba(242,101,34,0.18) 48%,rgba(87,215,255,0.16) 52%,transparent 62%);transition-timing-function:cubic-bezier(0.25,0.1,0.25,1)"></span>
+            <p class="font-mono uppercase tracking-widest text-gray-500 mb-5" style="font-size:10px">{s.meta}</p>
+            <h3 class="font-semibold mb-2" style="font-size:16px">{s.title}</h3>
+            <p class="text-gray-600" style="font-size:13px;line-height:1.6">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <EngagementTiers client:visible retainer={retainerTiers} credits={creditTiers} creditMenu={creditMenu} />
+    </div>
+  </section>
+
+  <!-- ================= WORK ================= -->
+  <section id="work" class="bg-white pt-16 sm:pt-20 lg:pt-28 pb-16 sm:pb-20 lg:pb-28">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
+        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gray-900 text-white font-semibold" style="font-size:11px">3</span>
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Featured client work</span>
+      </div>
+      <h2 class="font-medium text-gray-900 mb-10 sm:mb-14 lg:mb-16" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">Selected work</h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {caseStudies.map((cs) => (
+          <a href={`/work/${cs.slug}`} class="group cursor-pointer block">
+            <div class="clay-frame" style={`aspect-ratio:${cs.wide ? "4/3" : "1/1"}`}>
+              <div class="inner relative" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
+                {cs.image && <img src={cs.image} alt={cs.title} class="w-full h-full object-cover" />}
+                {cs.video && <video src={cs.video} autoplay muted loop playsinline class="w-full h-full object-cover"></video>}
+                <span class="absolute bottom-4 left-4 flex items-center overflow-hidden rounded-full bg-gray-900 h-9 group-hover:w-40 w-9 transition-all duration-300 ease-in-out">
+                  <span class="pl-4 whitespace-nowrap text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100" style="font-size:13px;font-weight:500">View case study</span>
+                  <span class="ml-auto flex items-center justify-center w-9 h-9 flex-shrink-0">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="-rotate-45 group-hover:rotate-0 transition-transform duration-300"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                  </span>
+                </span>
+              </div>
+            </div>
+            <p class="text-gray-600 mt-4" style="font-size:13px;line-height:1.6">{cs.desc}</p>
+            <h3 class="font-semibold text-gray-900 mt-1" style="font-size:15px">{cs.title}</h3>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT ================= -->
+  <section id="contact" class="pt-16 sm:pt-24 pb-10" style="background:#16161A">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <p class="font-mono uppercase tracking-widest mb-6" style="font-size:11px;color:#F26522">Next step</p>
+      <h2 class="font-medium text-white mb-10" style="font-size:clamp(2rem,6vw,4.5rem);line-height:1.05;letter-spacing:-0.03em">
+        Tell us what you're building.
+        <br class="hidden sm:block" /><span class="sm:hidden"> </span>
+        We'll map the fastest route to ship it.
+      </h2>
+      <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 mb-20 sm:mb-28" style="pointer-events:auto">
+        <MetalButton client:visible>Book a strategy call</MetalButton>
+        <a href="mailto:hello@hollanddesigngroup.com" class="text-gray-400 hover:text-white transition-colors duration-300" style="font-size:14px">hello@hollanddesigngroup.com</a>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t pt-6" style="border-color:rgba(255,255,255,0.12)">
+        <p class="text-gray-500" style="font-size:12px">© 2026 Holland Design Group · Holland Enterprises, LLC</p>
+        <p class="font-mono text-gray-600 uppercase tracking-widest" style="font-size:10px">Corvallis, Oregon</p>
+      </div>
+    </div>
+  </section>
+</Base>

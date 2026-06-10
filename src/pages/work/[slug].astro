@@ -1,0 +1,50 @@
+---
+import Base from "../../layouts/Base.astro";
+import { Nav, MetalButton } from "../../components/ui.jsx";
+import { getCaseStudies } from "../../lib/content.js";
+
+// One static page per case study. Add a case study in the CMS/data → a new
+// /work/<slug> page appears on the next build automatically.
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  return studies.map((cs) => ({ params: { slug: cs.slug }, props: { cs } }));
+}
+
+const { cs } = Astro.props;
+---
+
+<Base title={`${cs.title} — Holland Design Group`} description={cs.desc}>
+  <div class="relative z-20 w-full mx-auto p-2 sm:p-3 max-w-content">
+    <Nav client:load />
+  </div>
+
+  <article class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content pt-12 sm:pt-16 pb-24">
+    <a href="/#work" class="font-mono uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors" style="font-size:11px">← All work</a>
+
+    <div class="flex flex-wrap gap-2 mt-8 mb-5">
+      {cs.tags.map((t) => (
+        <span class="font-mono uppercase tracking-widest border rounded-full px-3 py-1 text-gray-600" style="font-size:10px;border-color:rgba(20,20,26,0.16)">{t}</span>
+      ))}
+    </div>
+
+    <h1 class="font-medium text-gray-900 mb-6" style="font-size:clamp(2rem,6vw,4rem);line-height:1.08;letter-spacing:-0.03em">{cs.title}</h1>
+    <p class="text-gray-600 mb-12 max-w-2xl" style="font-size:18px;line-height:1.6">{cs.desc}</p>
+
+    <div class="clay-frame mb-16" style="aspect-ratio:16/9">
+      <div class="inner" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
+        {cs.image && <img src={cs.image} alt={cs.title} class="w-full h-full object-cover" />}
+        {cs.video && <video src={cs.video} autoplay muted loop playsinline class="w-full h-full object-cover"></video>}
+      </div>
+    </div>
+
+    <!-- Body content slot — wire to Sanity portable text or markdown later -->
+    <div class="max-w-2xl mb-16">
+      <p class="text-gray-700" style="font-size:16px;line-height:1.7">
+        Case study detail goes here — the challenge, the approach, the outcome. When Sanity is connected,
+        this renders the project's rich-text body. For now it's a placeholder so the route and layout exist.
+      </p>
+    </div>
+
+    <MetalButton client:visible>Start a project like this</MetalButton>
+  </article>
+</Base>
