@@ -3,8 +3,8 @@ import Base from "../../layouts/Base.astro";
 import { MetalButton } from "../../components/ui.jsx";
 import { getCaseStudies } from "../../lib/content.js";
 
-// One static page per published case study. Each page also gets its previous /
-// next neighbors (wrapping around the ends) for the bottom navigation.
+// One static page per published project (all 10). Each page also gets its
+// previous / next neighbors (wrapping around the ends) for the bottom nav.
 export async function getStaticPaths() {
   const studies = (await getCaseStudies()).filter((cs) => cs.slug && cs.published !== false);
   return studies.map((cs, i) => {
@@ -22,6 +22,9 @@ export async function getStaticPaths() {
 }
 
 const { cs, prev, next } = Astro.props;
+// Adaptive: only projects with body content show the full case-study sections.
+// Thin projects (no body) render a clean header + image + links + CTA only.
+const hasBody = Array.isArray(cs.body) && cs.body.length > 0;
 ---
 
 <Base title={`${cs.title} — Holland Design Group`} description={cs.desc}>
@@ -35,24 +38,41 @@ const { cs, prev, next } = Astro.props;
     </div>
 
     <h1 class="font-medium text-gray-900 mb-6" style="font-size:clamp(2rem,6vw,4rem);line-height:1.08;letter-spacing:-0.03em">{cs.title}</h1>
-    <p class="text-gray-600 mb-12 max-w-2xl" style="font-size:18px;line-height:1.6">{cs.desc}</p>
+    <p class="text-gray-600 mb-10 sm:mb-12 max-w-2xl" style="font-size:18px;line-height:1.6">{cs.desc}</p>
 
-    <div class="clay-frame mb-16" style="aspect-ratio:16/9">
-      <div class="inner" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
-        {cs.image && <img src={cs.image} alt={cs.title} class="w-full h-full object-cover" />}
-        {cs.video && <video src={cs.video} autoplay muted loop playsinline class="w-full h-full object-cover"></video>}
+    <!-- Centerpiece image: clay-frame with an ambient blurred backdrop of the same image. -->
+    <div class="relative mb-6 sm:mb-8">
+      {cs.image && (
+        <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
+          <img src={cs.image} referrerpolicy="no-referrer" class="w-[90%] h-[82%] object-cover blur-3xl opacity-30 scale-105" />
+        </div>
+      )}
+      <div class="relative clay-frame" style="aspect-ratio:16/9">
+        <div class="inner" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
+          {cs.image && <img src={cs.image} alt={cs.title} referrerpolicy="no-referrer" class="w-full h-full object-cover" />}
+          {cs.video && <video src={cs.video} autoplay muted loop playsinline class="w-full h-full object-cover"></video>}
+        </div>
       </div>
     </div>
 
-    <!-- Body content slot — wire to Sanity portable text or markdown later -->
-    <div class="max-w-2xl mb-16">
-      <p class="text-gray-700" style="font-size:16px;line-height:1.7">
-        Case study detail goes here — the challenge, the approach, the outcome. When Sanity is connected,
-        this renders the project's rich-text body. For now it's a placeholder so the route and layout exist.
-      </p>
-    </div>
+    {cs.source && (
+      <a href={cs.source} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 font-mono uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors duration-300" style="font-size:11px">View on Dribbble ↗</a>
+    )}
 
-    <MetalButton client:visible>Start a project like this</MetalButton>
+    {hasBody && (
+      <div class="max-w-2xl mt-14 sm:mt-16 flex flex-col gap-10 sm:gap-12">
+        {cs.body.map((section) => (
+          <div>
+            {section.heading && <h2 class="font-medium text-gray-900 mb-3" style="font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.15;letter-spacing:-0.02em">{section.heading}</h2>}
+            {section.text && <p class="text-gray-700" style="font-size:16px;line-height:1.7">{section.text}</p>}
+          </div>
+        ))}
+      </div>
+    )}
+
+    <div class="mt-16 sm:mt-20">
+      <MetalButton client:visible>Book a strategy call</MetalButton>
+    </div>
 
     <!-- Prev / next project navigation -->
     <nav class="mt-20 sm:mt-24 border-t pt-8 flex items-start justify-between gap-6" style="border-color:rgba(20,20,26,0.12)">

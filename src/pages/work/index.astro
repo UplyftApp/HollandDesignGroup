@@ -30,7 +30,7 @@ const categories = ["All", ...new Set(projects.map((p) => p.category))];
         ))}
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="work-grid">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[44px] lg:gap-[52px]" id="work-grid">
         {projects.map((cs) => (
           <div class="work-item" data-category={cs.category}><WorkCard cs={cs} /></div>
         ))}

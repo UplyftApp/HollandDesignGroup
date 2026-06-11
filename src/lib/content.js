@@ -43,8 +43,28 @@ const DEFAULT_TONE = ["#16161a", "#2c2c36"];
 // are shown on the case study page. `source` is the original Dribbble shot,
 // kept for reference only (cards never link out).
 const WORK = [
-  { id: "thesak", title: "The Sak", slug: "the-sak", category: "Branding", img: "userupload/44403579/file/still-0d8e4a41b88aa10ca8a7b4adf69cbd2c.png?resize=800x0", source: "https://dribbble.com/shots/26370564", tags: ["Shopify", "Branding"], desc: "Reimagining beautiful handbags — a refreshed DTC experience." },
-  { id: "hatheaven", title: "Hat Heaven", slug: "hat-heaven", category: "UX/UI", published: true, img: "userupload/34612503/file/original-11e24b46e6f779adba479efec86fa28f.png?resize=800x0", source: "https://dribbble.com/shots/17072325", tags: ["Shopify", "UX/UI"], desc: "Website refresh and UX/UI design, with Roswell NYC." },
+  {
+    id: "thesak", title: "The Sak", slug: "the-sak", category: "Branding",
+    img: "userupload/44403579/file/still-0d8e4a41b88aa10ca8a7b4adf69cbd2c.png?resize=800x0",
+    source: "https://dribbble.com/shots/26370564", tags: ["Shopify", "Branding"],
+    desc: "Reimagining beautiful handbags — a refreshed DTC experience.",
+    // `body` present → renders the full case-study layout. (Placeholder copy for now.)
+    body: [
+      { heading: "The challenge", text: "Placeholder — the brief, constraints, and goals for the project go here. Replace with the real write-up." },
+      { heading: "The approach", text: "Placeholder — how we approached the brand refresh, the design system, and the storefront experience." },
+      { heading: "The outcome", text: "Placeholder — what shipped and the results it drove." },
+    ],
+  },
+  {
+    id: "hatheaven", title: "Hat Heaven", slug: "hat-heaven", category: "UX/UI", published: true,
+    img: "userupload/34612503/file/original-11e24b46e6f779adba479efec86fa28f.png?resize=800x0",
+    source: "https://dribbble.com/shots/17072325", tags: ["Shopify", "UX/UI"],
+    desc: "Website refresh and UX/UI design, with Roswell NYC.",
+    body: [
+      { heading: "Overview", text: "A website refresh and UX/UI redesign for Hat Heaven, in collaboration with Roswell NYC — modernizing the storefront while keeping the brand's playful, fan-first energy." },
+      { heading: "The work", text: "We reworked navigation, product discovery, and the product page for a cleaner path to purchase, and delivered a flexible component system the team could keep building on." },
+    ],
+  },
   { id: "tb12", title: "TB12", slug: "tb12", category: "Subscription", img: "userupload/12967439/file/original-3ed135384938cb206cecd8accfed7193.png?resize=800x0", source: "https://dribbble.com/shots/23614020", tags: ["Shopify", "Subscription"], desc: "Performance supplements & training by Tom Brady." },
   { id: "supergoop", title: "Supergoop", slug: "supergoop", category: "UX/UI", img: "userupload/44386675/file/still-28008e9fe1d6db26dd4ca277fbc1dc7f.png?resize=800x0", source: "https://dribbble.com/shots/26365369", tags: ["Ecommerce", "UX/UI"], desc: "Expandable product imagery and cart enhancements." },
   { id: "baublebar", title: "BaubleBar", slug: "baublebar", category: "Product", img: "userupload/45170615/file/still-e1031216fec43d248b7c7de612864ccf.png?resize=800x0", source: "https://dribbble.com/shots/26607540", tags: ["Ecommerce", "Product"], desc: "A live-preview product customizer experience." },
