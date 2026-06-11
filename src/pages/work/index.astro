@@ -1,0 +1,82 @@
+---
+import Base from "../../layouts/Base.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { getCaseStudies } from "../../lib/content.js";
+
+const projects = (await getCaseStudies()).filter((cs) => cs.published !== false);
+// "All" + each unique category, in first-seen order.
+const categories = ["All", ...new Set(projects.map((p) => p.category))];
+---
+
+<Base
+  title="Work — Holland Design Group"
+  description="Selected Shopify and ecommerce projects — brand refreshes, design systems, and conversion-focused builds for DTC teams."
+>
+  <section class="bg-white pt-28 sm:pt-32 lg:pt-40 pb-16 sm:pb-20 lg:pb-28">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Featured client work</span>
+      </div>
+      <h2 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">Selected work</h2>
+      <p class="text-gray-600 max-w-2xl mb-10 sm:mb-12" style="font-size:17px;line-height:1.65">
+        A selection of Shopify and ecommerce projects — brand refreshes, scalable design systems, and
+        conversion-focused builds for DTC teams.
+      </p>
+
+      {/* Category filter */}
+      <div class="flex flex-wrap gap-2 mb-10 sm:mb-12" id="work-filter">
+        {categories.map((cat, i) => (
+          <button type="button" data-filter={cat} class:list={["filter-chip", { "is-active": i === 0 }]}>{cat}</button>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8" id="work-grid">
+        {projects.map((cs) => (
+          <div class="work-item" data-category={cs.category}><WorkCard cs={cs} /></div>
+        ))}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .filter-chip {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    border-radius: 9999px;
+    padding: 0.375rem 1rem;
+    border: 1px solid rgba(20, 20, 26, 0.16);
+    color: #4b5563;
+    background: #fff;
+    cursor: pointer;
+    transition: color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), border-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1), background 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .filter-chip:hover { color: #111827; }
+  .filter-chip.is-active {
+    color: #f26522;
+    border-color: #f26522;
+    background: rgba(242, 101, 34, 0.08);
+  }
+</style>
+
+<script>
+  // Client-side category filter. Re-init on every view-transition navigation.
+  function initWorkFilter() {
+    const chips = document.querySelectorAll<HTMLButtonElement>("#work-filter [data-filter]");
+    if (!chips.length) return;
+    const items = document.querySelectorAll<HTMLElement>("#work-grid .work-item");
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const filter = chip.dataset.filter;
+        chips.forEach((c) => c.classList.toggle("is-active", c === chip));
+        items.forEach((item) => {
+          const show = filter === "All" || item.dataset.category === filter;
+          item.style.display = show ? "" : "none";
+        });
+      });
+    });
+  }
+  document.addEventListener("astro:page-load", initWorkFilter);
+</script>

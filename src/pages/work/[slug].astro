@@ -3,19 +3,30 @@ import Base from "../../layouts/Base.astro";
 import { MetalButton } from "../../components/ui.jsx";
 import { getCaseStudies } from "../../lib/content.js";
 
-// One static page per case study. Add a case study in the CMS/data → a new
-// /work/<slug> page appears on the next build automatically.
+// One static page per published case study. Each page also gets its previous /
+// next neighbors (wrapping around the ends) for the bottom navigation.
 export async function getStaticPaths() {
-  const studies = await getCaseStudies();
-  return studies.map((cs) => ({ params: { slug: cs.slug }, props: { cs } }));
+  const studies = (await getCaseStudies()).filter((cs) => cs.slug && cs.published !== false);
+  return studies.map((cs, i) => {
+    const prev = studies[(i - 1 + studies.length) % studies.length];
+    const next = studies[(i + 1) % studies.length];
+    return {
+      params: { slug: cs.slug },
+      props: {
+        cs,
+        prev: { slug: prev.slug, title: prev.title },
+        next: { slug: next.slug, title: next.title },
+      },
+    };
+  });
 }
 
-const { cs } = Astro.props;
+const { cs, prev, next } = Astro.props;
 ---
 
 <Base title={`${cs.title} — Holland Design Group`} description={cs.desc}>
   <article class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content pt-28 sm:pt-32 pb-24">
-    <a href="/#work" class="font-mono uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors" style="font-size:11px">← All work</a>
+    <a href="/work" class="font-mono uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors" style="font-size:11px">← All work</a>
 
     <div class="flex flex-wrap gap-2 mt-8 mb-5">
       {cs.tags.map((t) => (
@@ -42,5 +53,17 @@ const { cs } = Astro.props;
     </div>
 
     <MetalButton client:visible>Start a project like this</MetalButton>
+
+    <!-- Prev / next project navigation -->
+    <nav class="mt-20 sm:mt-24 border-t pt-8 flex items-start justify-between gap-6" style="border-color:rgba(20,20,26,0.12)">
+      <a href={`/work/${prev.slug}`} class="group flex flex-col gap-1">
+        <span class="font-mono uppercase tracking-widest text-gray-500" style="font-size:10px">← Previous project</span>
+        <span class="font-medium text-gray-900 group-hover:text-gray-500 transition-colors duration-300" style="font-size:16px">{prev.title}</span>
+      </a>
+      <a href={`/work/${next.slug}`} class="group flex flex-col gap-1 items-end text-right">
+        <span class="font-mono uppercase tracking-widest text-gray-500" style="font-size:10px">Next project →</span>
+        <span class="font-medium text-gray-900 group-hover:text-gray-500 transition-colors duration-300" style="font-size:16px">{next.title}</span>
+      </a>
+    </nav>
   </article>
 </Base>

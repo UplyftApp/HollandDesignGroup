@@ -1,0 +1,32 @@
+---
+/*
+  A single work card — reused by the /work gallery and the home teaser.
+  Every project is an internal case study, so the card always links to
+  /work/<slug>. The corner badge shows the project category (eComm, UX/UI, …).
+*/
+const { cs } = Astro.props;
+const href = `/work/${cs.slug}`;
+---
+
+<a href={href} class="group cursor-pointer block">
+  <div class="clay-frame" style="aspect-ratio:4/3">
+    <div class="inner relative" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
+      {cs.image && <img src={cs.image} alt={cs.title} loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />}
+
+      {/* Category badge */}
+      {cs.category && (
+        <span class="absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest text-gray-800" style="font-size:9px;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px)">{cs.category}</span>
+      )}
+
+      {/* Expanding pill on hover */}
+      <span class="absolute bottom-4 left-4 flex items-center overflow-hidden rounded-full bg-gray-900 h-9 group-hover:w-44 w-9 transition-all duration-300 ease-in-out">
+        <span class="pl-4 whitespace-nowrap text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100" style="font-size:13px;font-weight:500">View case study</span>
+        <span class="ml-auto flex items-center justify-center w-9 h-9 flex-shrink-0">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="-rotate-45 group-hover:rotate-0 transition-transform duration-300"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </span>
+      </span>
+    </div>
+  </div>
+  <p class="text-gray-600 mt-4" style="font-size:13px;line-height:1.6">{cs.desc}</p>
+  <h3 class="font-semibold text-gray-900 mt-1" style="font-size:15px">{cs.title}</h3>
+</a>

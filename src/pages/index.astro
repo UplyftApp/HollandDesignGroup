@@ -2,9 +2,12 @@
 import Base from "../layouts/Base.astro";
 import MercuryHero from "../components/MercuryHero.jsx";
 import { MetalButton, NeonButton, EngagementTiers } from "../components/ui.jsx";
+import WorkCard from "../components/WorkCard.astro";
 import { getContent } from "../lib/content.js";
 
 const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await getContent();
+// Home shows a teaser of the first published projects; full list lives at /work.
+const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6);
 ---
 
 <Base>
@@ -92,25 +95,12 @@ const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await 
       </div>
       <h2 class="font-medium text-gray-900 mb-10 sm:mb-14 lg:mb-16" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">Selected work</h2>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
-        {caseStudies.map((cs) => (
-          <a href={`/work/${cs.slug}`} class="group cursor-pointer block">
-            <div class="clay-frame" style={`aspect-ratio:${cs.wide ? "4/3" : "1/1"}`}>
-              <div class="inner relative" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
-                {cs.image && <img src={cs.image} alt={cs.title} class="w-full h-full object-cover" />}
-                {cs.video && <video src={cs.video} autoplay muted loop playsinline class="w-full h-full object-cover"></video>}
-                <span class="absolute bottom-4 left-4 flex items-center overflow-hidden rounded-full bg-gray-900 h-9 group-hover:w-40 w-9 transition-all duration-300 ease-in-out">
-                  <span class="pl-4 whitespace-nowrap text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100" style="font-size:13px;font-weight:500">View case study</span>
-                  <span class="ml-auto flex items-center justify-center w-9 h-9 flex-shrink-0">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="-rotate-45 group-hover:rotate-0 transition-transform duration-300"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                  </span>
-                </span>
-              </div>
-            </div>
-            <p class="text-gray-600 mt-4" style="font-size:13px;line-height:1.6">{cs.desc}</p>
-            <h3 class="font-semibold text-gray-900 mt-1" style="font-size:15px">{cs.title}</h3>
-          </a>
-        ))}
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {teaserWork.map((cs) => <WorkCard cs={cs} />)}
+      </div>
+
+      <div class="mt-10 sm:mt-14">
+        <NeonButton client:visible href="/work">View all work</NeonButton>
       </div>
     </div>
   </section>

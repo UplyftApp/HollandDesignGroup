@@ -33,12 +33,36 @@ const CREDIT_TIERS = [
 
 const CREDIT_MENU = [["Design audit", "6 credits"], ["Landing page", "12 credits"], ["PDP redesign", "10 credits"], ["Email template", "4 credits"]];
 
-const CASE_STUDIES = [
-  { id: "meno", slug: "menosupplements", title: "MenoSupplements", desc: "Full DTC redesign for a women's supplement brand — OKLCH design system, subscribe & save flows, conversion-first PDP.", tags: ["Shopify", "Design system"], tone: ["#1c2230", "#2e4a5e", "#57d7ff"], wide: true, image: null, video: null },
-  { id: "thrive", slug: "thrive", title: "Thrive", desc: "Theme audit and PDP rebuild on a customized Shopify stack, untangling years of merchant overrides.", tags: ["Shopify", "CRO"], tone: ["#23201c", "#4a3c2e", "#d8b057"], wide: false, image: null, video: null },
-  { id: "uplyft", slug: "uplyft", title: "Uplyft", desc: "Product and marketing design for a subscription SaaS — from positioning to a shippable component library.", tags: ["SaaS", "Product"], tone: ["#1a1d2e", "#3a2e5e", "#8b7dff"], wide: false, image: null, video: null },
-  { id: "momentum", slug: "momentum", title: "Momentum", desc: "Editorial identity and growth site for a founder-stories newsletter, built to read fast and convert subscribers.", tags: ["Brand", "Editorial"], tone: ["#161a18", "#2e4a3a", "#6fe2a8"], wide: true, image: null, video: null },
+// Dribbble CDN base — image paths below are appended to this.
+const CDN = "https://cdn.dribbble.com/";
+// Fallback gradient shown in the clay frame behind/while the image loads.
+const DEFAULT_TONE = ["#16161a", "#2c2c36"];
+
+// Real projects, seeded from Dribbble. Every project is an internal case study
+// at /work/<slug>. `category` drives the card badge and the /work filter; `tags`
+// are shown on the case study page. `source` is the original Dribbble shot,
+// kept for reference only (cards never link out).
+const WORK = [
+  { id: "thesak", title: "The Sak", slug: "the-sak", category: "Branding", img: "userupload/44403579/file/still-0d8e4a41b88aa10ca8a7b4adf69cbd2c.png?resize=800x0", source: "https://dribbble.com/shots/26370564", tags: ["Shopify", "Branding"], desc: "Reimagining beautiful handbags — a refreshed DTC experience." },
+  { id: "hatheaven", title: "Hat Heaven", slug: "hat-heaven", category: "UX/UI", published: true, img: "userupload/34612503/file/original-11e24b46e6f779adba479efec86fa28f.png?resize=800x0", source: "https://dribbble.com/shots/17072325", tags: ["Shopify", "UX/UI"], desc: "Website refresh and UX/UI design, with Roswell NYC." },
+  { id: "tb12", title: "TB12", slug: "tb12", category: "Subscription", img: "userupload/12967439/file/original-3ed135384938cb206cecd8accfed7193.png?resize=800x0", source: "https://dribbble.com/shots/23614020", tags: ["Shopify", "Subscription"], desc: "Performance supplements & training by Tom Brady." },
+  { id: "supergoop", title: "Supergoop", slug: "supergoop", category: "UX/UI", img: "userupload/44386675/file/still-28008e9fe1d6db26dd4ca277fbc1dc7f.png?resize=800x0", source: "https://dribbble.com/shots/26365369", tags: ["Ecommerce", "UX/UI"], desc: "Expandable product imagery and cart enhancements." },
+  { id: "baublebar", title: "BaubleBar", slug: "baublebar", category: "Product", img: "userupload/45170615/file/still-e1031216fec43d248b7c7de612864ccf.png?resize=800x0", source: "https://dribbble.com/shots/26607540", tags: ["Ecommerce", "Product"], desc: "A live-preview product customizer experience." },
+  { id: "juliska", title: "Juliska", slug: "juliska", category: "Design system", img: "userupload/45575215/file/c50bbd26b823ef2fa275e2735b51364e.png?resize=800x0", source: "https://dribbble.com/shots/26732268", tags: ["Shopify", "Design system"], desc: "A multi-brand redesign with a scalable design system." },
+  { id: "iqbar", title: "IQ Bar", slug: "iqbar", category: "Branding", img: "userupload/12555330/file/original-1a521a283a96087b0611055b4f827b5c.png?resize=800x0", source: "https://dribbble.com/shots/23470634", tags: ["Shopify", "Branding"], desc: "Brain & body nutrition, brought to ecommerce." },
+  { id: "bachans", title: "Bachan's", slug: "bachans", category: "eComm", img: "userupload/11453280/file/original-998274d6a7e9e35a73b58017d10156e9.png?resize=800x0", source: "https://dribbble.com/shots/23073226", tags: ["Shopify", "Ecommerce"], desc: "Japanese barbecue sauce — a flavorful DTC build." },
+  { id: "misook", title: "Misook", slug: "misook", category: "Web design", img: "userupload/5257902/file/original-03b9af9c44e50061dcce58c5fffc1857.png?resize=800x0", source: "https://dribbble.com/shots/20879516", tags: ["Ecommerce", "Web design"], desc: "Defining modern luxury in apparel." },
+  { id: "revo", title: "Revo", slug: "revo", category: "UX/UI", img: "userupload/44801727/file/11c5f784ab5fa69cd790c15dc0b0e44d.png?resize=800x0", source: "https://dribbble.com/shots/26492172", tags: ["Ecommerce", "UX/UI"], desc: "Collection filtering update — clear paths to clarity." },
 ];
+
+// Normalize: build full image URL, default the tone, and treat published as
+// true unless explicitly set to false.
+const CASE_STUDIES = WORK.map((w) => ({
+  ...w,
+  image: CDN + w.img,
+  tone: w.tone || DEFAULT_TONE,
+  published: w.published !== false,
+}));
 
 const LOCAL = { services: SERVICES, retainerTiers: RETAINER_TIERS, creditTiers: CREDIT_TIERS, creditMenu: CREDIT_MENU, caseStudies: CASE_STUDIES };
 
