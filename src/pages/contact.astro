@@ -1,0 +1,52 @@
+---
+import Base from "../layouts/Base.astro";
+import { MetalButton } from "../components/ui.jsx";
+import ContactForm from "../components/ContactForm.jsx";
+---
+
+<Base
+  title="Contact — Holland Design Group"
+  description="Book a strategy call, email hello@hollanddesigngroup.com, or send a note — we'll map the fastest route to ship it."
+>
+  <section class="bg-white pt-28 sm:pt-32 lg:pt-40 pb-16 sm:pb-20 lg:pb-28">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        <!-- Left: heading + booking CTA + contact details -->
+        <div>
+          <div class="flex items-center gap-3 mb-6 sm:mb-8">
+            <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Get in touch</span>
+          </div>
+          <h2 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">Tell us what you're building.</h2>
+          <p class="text-gray-600 max-w-md mb-8 sm:mb-10" style="font-size:17px;line-height:1.65">
+            We'll map the fastest route to ship it. Book a strategy call, or send a note and we'll take it from there.
+          </p>
+
+          <div class="mb-10 sm:mb-12">
+            <MetalButton client:visible>Book a strategy call</MetalButton>
+          </div>
+
+          <div class="flex flex-col gap-6 border-t pt-8" style="border-color:rgba(20,20,26,0.1)">
+            <div>
+              <p class="font-mono uppercase tracking-widest text-gray-500 mb-1.5" style="font-size:10px">General enquiries</p>
+              <a href="mailto:hello@hollanddesigngroup.com" class="text-gray-900 hover:text-gray-500 transition-colors duration-300" style="font-size:15px">hello@hollanddesigngroup.com</a>
+            </div>
+            <div>
+              <p class="font-mono uppercase tracking-widest text-gray-500 mb-1.5" style="font-size:10px">Stay connected</p>
+              <!-- TODO(brad): real LinkedIn URL (placeholder for now) -->
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="text-gray-900 hover:text-gray-500 transition-colors duration-300" style="font-size:15px">LinkedIn ↗</a>
+            </div>
+            <div>
+              <p class="font-mono uppercase tracking-widest text-gray-500 mb-1.5" style="font-size:10px">Studio</p>
+              <p class="text-gray-900" style="font-size:15px">Corvallis, Oregon</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: the form -->
+        <div>
+          <ContactForm client:load />
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -26,7 +26,7 @@ const EMAIL = "hello@hollanddesigngroup.com";
       <div class="lg:col-span-2">
         <p class="font-medium text-white mb-3" style="font-size:18px;letter-spacing:-0.02em">Holland Design Group</p>
         <p class="text-gray-400 mb-5 max-w-xs" style="font-size:14px;line-height:1.6">Premium Shopify and SaaS design — crisp lines, fluid motion.</p>
-        <a href={`mailto:${EMAIL}`} class="text-gray-300 hover:text-white transition-colors duration-300" style="font-size:14px">{EMAIL}</a>
+        <a href={`mailto:${EMAIL}`} class="footer-link text-gray-300 hover:text-white transition-colors duration-300" style="font-size:14px">{EMAIL}</a>
       </div>
 
       <!-- Site nav -->
@@ -34,7 +34,7 @@ const EMAIL = "hello@hollanddesigngroup.com";
         <p class="font-mono uppercase tracking-widest text-gray-500 mb-4" style="font-size:10px">Site</p>
         <ul class="flex flex-col gap-2.5">
           {navLinks.map((l) => (
-            <li><a href={l.href} class="text-gray-300 hover:text-white transition-colors duration-300" style="font-size:14px">{l.label}</a></li>
+            <li><a href={l.href} class="footer-link text-gray-300 hover:text-white transition-colors duration-300" style="font-size:14px">{l.label}</a></li>
           ))}
         </ul>
       </div>
@@ -44,7 +44,7 @@ const EMAIL = "hello@hollanddesigngroup.com";
         <p class="font-mono uppercase tracking-widest text-gray-500 mb-4" style="font-size:10px">Social</p>
         <ul class="flex flex-col gap-2.5">
           {socials.map((s) => (
-            <li><a href={s.href} target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-white transition-colors duration-300" style="font-size:14px">{s.label} ↗</a></li>
+            <li><a href={s.href} target="_blank" rel="noopener noreferrer" class="footer-link text-gray-300 hover:text-white transition-colors duration-300" style="font-size:14px">{s.label} ↗</a></li>
           ))}
         </ul>
       </div>
@@ -56,3 +56,26 @@ const EMAIL = "hello@hollanddesigngroup.com";
     </div>
   </div>
 </footer>
+
+<style>
+  /* Orange underline that draws in on hover — matches the nav links. */
+  .footer-link {
+    position: relative;
+    display: inline-block;
+  }
+  .footer-link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    height: 2px;
+    width: 100%;
+    background: #f26522;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .footer-link:hover::after {
+    transform: scaleX(1);
+  }
+</style>

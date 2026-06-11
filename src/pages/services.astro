@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { EngagementTiers } from "../components/ui.jsx";
+import { getContent } from "../lib/content.js";
+
+// MVP: reuse the home page's service cards + engagement pricing on their own page.
+// TODO: expand into detailed per-service sections later.
+const { services, retainerTiers, creditTiers, creditMenu } = await getContent();
+---
+
+<Base
+  title="Services — Holland Design Group"
+  description="Premium Shopify ecommerce, SaaS marketing sites, design systems, and design-to-code handoff. Monthly retainers or credit packs."
+>
+  <section class="bg-white pt-28 sm:pt-32 lg:pt-40 pb-16 sm:pb-20 lg:pb-28">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <div class="flex items-center gap-3 mb-6 sm:mb-8">
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Services &amp; engagement</span>
+      </div>
+      <h2 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">What we build</h2>
+      <p class="text-gray-600 max-w-2xl mb-12 sm:mb-16" style="font-size:17px;line-height:1.65">
+        Premium Shopify ecommerce and SaaS design — from strategy and design systems through
+        dev-ready handoff. Work with us on a monthly retainer or in flexible credit packs.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-16 sm:mb-20">
+        {services.map((s) => (
+          <div class="group relative overflow-hidden rounded-2xl bg-white p-6 transition-shadow duration-500" style="border:1px solid rgba(20,20,26,0.07);box-shadow:0 1px 2px rgba(20,20,26,0.05)">
+            <span class="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" style="background:linear-gradient(105deg,transparent 38%,rgba(242,101,34,0.18) 48%,rgba(87,215,255,0.16) 52%,transparent 62%);transition-timing-function:cubic-bezier(0.25,0.1,0.25,1)"></span>
+            <p class="font-mono uppercase tracking-widest text-gray-500 mb-5" style="font-size:10px">{s.meta}</p>
+            <h3 class="font-semibold mb-2" style="font-size:16px">{s.title}</h3>
+            <p class="text-gray-600" style="font-size:13px;line-height:1.6">{s.desc}</p>
+          </div>
+        ))}
+      </div>
+
+      <EngagementTiers client:visible retainer={retainerTiers} credits={creditTiers} creditMenu={creditMenu} />
+    </div>
+  </section>
+</Base>

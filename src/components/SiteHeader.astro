@@ -1,13 +1,73 @@
 ---
 /*
-  Shared site header. Holds the Nav island and overlays the top of the page
-  (the home hero sits behind it). Rendered once from Base.astro so nav markup
-  lives in exactly one place. Passes the current pathname to the Nav so it can
-  light up the active route.
+  Shared site header. Holds the Nav island and is FIXED to the top of the viewport
+  (sticky on scroll). Rendered once from Base.astro so nav markup lives in one place.
+
+  Two visual states:
+  - Transparent: over the home hero, at the top of the page.
+  - Solid: a near-white blurred bar with a soft border/shadow so the nav stays
+    legible over light content. Interior pages (no dark hero) start solid; the home
+    page starts transparent and turns solid once the hero has scrolled past.
 */
 import { Nav } from "./ui.jsx";
+const isHome = Astro.url.pathname === "/";
 ---
 
-<div class="absolute top-0 left-0 right-0 z-30 w-full mx-auto p-2 sm:p-3 max-w-content">
-  <Nav client:load currentPath={Astro.url.pathname} />
-</div>
+<header id="site-header" data-home={isHome ? "true" : "false"} class:list={["site-header", { "is-solid": !isHome }]}>
+  <div class="w-full mx-auto p-2 sm:p-3 max-w-content">
+    <Nav client:load currentPath={Astro.url.pathname} />
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 30;
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    box-shadow: 0 0 0 rgba(20, 20, 26, 0);
+    transition:
+      background 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+      border-color 0.3s cubic-bezier(0.25, 0.1, 0.25, 1),
+      box-shadow 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+  }
+  .site-header.is-solid {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(12px);
+    backdrop-filter: blur(12px);
+    border-bottom-color: rgba(20, 20, 26, 0.08);
+    box-shadow: 0 1px 14px -8px rgba(20, 20, 26, 0.35);
+  }
+</style>
+
+<script>
+  // Sticky header state. Interior pages are solid from the top; the home hero
+  // starts transparent and turns solid once it has mostly scrolled past.
+  function initStickyHeader() {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+
+    // Clean up any listener from a previous (view-transition) navigation.
+    if ((window as any).__hdgHeaderScroll) {
+      window.removeEventListener("scroll", (window as any).__hdgHeaderScroll);
+      (window as any).__hdgHeaderScroll = null;
+    }
+
+    if (header.dataset.home !== "true") {
+      header.classList.add("is-solid");
+      return;
+    }
+
+    // Turn solid near the bottom of the full-height hero (min 80px floor).
+    const threshold = () => Math.max(80, window.innerHeight - 120);
+    const onScroll = () => header.classList.toggle("is-solid", window.scrollY > threshold());
+    onScroll();
+    (window as any).__hdgHeaderScroll = onScroll;
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  document.addEventListener("astro:page-load", initStickyHeader);
+</script>
