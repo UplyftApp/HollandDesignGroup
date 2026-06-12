@@ -1,7 +1,15 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { ArrowRight, Clock, Menu, X } from "lucide-react";
-import { ORANGE, EASE, CAL_URL, TZ } from "../lib/brand.js";
+import { ORANGE, EASE, CAL_URL, CAL_LINK, TZ } from "../lib/brand.js";
+
+/* Booking CTAs (href === CAL_URL) open the Cal.com popup instead of navigating.
+   The href stays as a graceful fallback if the embed script hasn't loaded yet.
+   Page-link buttons (other hrefs) get no Cal attrs and behave as normal links. */
+const CAL_CONFIG = JSON.stringify({ layout: "month_view", theme: "light" });
+function bookingAttrs(href) {
+  return href === CAL_URL ? { "data-cal-link": CAL_LINK, "data-cal-config": CAL_CONFIG } : {};
+}
 
 /* ============================================================
    Reusable UI islands for the HDG site.
@@ -51,7 +59,7 @@ function RollText({ children }) {
 
 export function MetalButton({ children, href = CAL_URL }) {
   return (
-    <a href={href}
+    <a href={href} {...bookingAttrs(href)}
       className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 text-white overflow-hidden"
       style={{ fontSize: 13, fontWeight: 500,
         background: "linear-gradient(115deg, #26262c 0%, #4b4b56 45%, #1b1b20 100%)",
@@ -70,7 +78,7 @@ export function MetalButton({ children, href = CAL_URL }) {
 
 export function NeonButton({ children, href = "#work" }) {
   return (
-    <a href={href}
+    <a href={href} {...bookingAttrs(href)}
       className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-[border-color,box-shadow] duration-500"
       style={{ fontSize: 13, fontWeight: 500, color: "#16161a", borderColor: "rgba(22,22,26,0.18)",
         background: "rgba(255,255,255,0.55)", backdropFilter: "blur(8px)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
