@@ -6,16 +6,11 @@ import { ORANGE, EASE } from "../lib/brand.js";
    Contact form island — "Talk to the team".
    ------------------------------------------------------------
    Delivery is wired for Web3Forms (https://web3forms.com — free, no login,
-   you just register an email and get an access key). It also accepts a
-   Formspree endpoint, which takes the same JSON POST.
-
-   TODO(brad): paste your Web3Forms access key below to take the form live.
-   Until then, Submit shows a clear "not connected yet" notice rather than
-   pretending to send.
+   you just register an email and get an access key). The access key is a public
+   submission token (safe in client code), not a secret API key.
    ============================================================ */
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_ACCESS_KEY = "51bf4be6-5743-4262-9836-8bd4d8530698";
 const ENDPOINT = "https://api.web3forms.com/submit";
-const IS_CONFIGURED = WEB3FORMS_ACCESS_KEY !== "YOUR_ACCESS_KEY_HERE" && WEB3FORMS_ACCESS_KEY.length > 0;
 
 const INTERESTS = [
   "Shopify / Ecommerce",
@@ -33,7 +28,7 @@ const labelClass = "block font-mono uppercase tracking-widest text-gray-500 mb-2
 export default function ContactForm() {
   const [interests, setInterests] = useState([]);
   const [consent, setConsent] = useState(false);
-  const [status, setStatus] = useState("idle"); // idle | submitting | success | error | unconfigured
+  const [status, setStatus] = useState("idle"); // idle | submitting | success | error
 
   const toggleInterest = (item) =>
     setInterests((cur) => (cur.includes(item) ? cur.filter((i) => i !== item) : [...cur, item]));
@@ -49,11 +44,6 @@ export default function ContactForm() {
       interested_in: interests.join(", ") || "—",
       subject: "New enquiry — Holland Design Group",
     };
-
-    if (!IS_CONFIGURED) {
-      setStatus("unconfigured");
-      return;
-    }
 
     setStatus("submitting");
     try {
@@ -155,12 +145,6 @@ export default function ContactForm() {
           Something went wrong. Please email <a href="mailto:hello@hollanddesigngroup.com" className="underline">hello@hollanddesigngroup.com</a> directly.
         </p>
       )}
-      {status === "unconfigured" && (
-        <p className="mb-4 rounded-lg px-3 py-2.5" style={{ fontSize: 12.5, lineHeight: 1.5, color: "#8a5a16", background: "rgba(242,101,34,0.08)", border: "1px solid rgba(242,101,34,0.25)" }}>
-          Form isn't connected yet — add your Web3Forms access key in <code>ContactForm.jsx</code> to start receiving submissions.
-        </p>
-      )}
-
       <button
         type="submit"
         disabled={!consent || status === "submitting"}
