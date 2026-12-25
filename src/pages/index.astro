@@ -35,7 +35,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
       </div>
       <div class="mt-8 sm:mt-12 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5" style="pointer-events:auto">
         <MetalButton client:visible>Start a project</MetalButton>
-        <NeonButton client:visible href="#services">View engagement options</NeonButton>
+        <NeonButton client:visible href="#pricing">See pricing</NeonButton>
       </div>
     </div>
   </header>
@@ -87,7 +87,9 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
         ))}
       </div>
 
-      <EngagementTiers client:visible retainer={retainerTiers} credits={creditTiers} creditMenu={creditMenu} />
+      <div id="pricing" class="scroll-mt-28">
+        <EngagementTiers client:visible retainer={retainerTiers} credits={creditTiers} creditMenu={creditMenu} />
+      </div>
     </div>
   </section>
 

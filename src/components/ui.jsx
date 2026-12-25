@@ -27,27 +27,44 @@ function bookingProps(href) {
 export const H_PATH =
   "M 16 92 Q 13 92 13 89 L 13 12 Q 13 9 15.68 10.34 L 35.21 20.11 Q 37 21 37 23 L 37 34 Q 37 42 45 42 L 55 42 Q 63 42 63 34 L 63 23 Q 63 21 64.79 20.11 L 84.32 10.34 Q 87 9 87 12 L 87 89 Q 87 92 84 92 L 66 92 Q 63 92 63 89 L 63 66 Q 63 58 55 58 L 45 58 Q 37 58 37 66 L 37 89 Q 37 92 34 92 Z";
 
+/* Static mark: the orange corner at the foot of the left leg. */
+const H_CORNER = "M 13 79 L 13 89 Q 13 92 16 92 L 24.7 92";
+
+/* Renders the static mark (white outline, orange corner). Once the page is
+   running, the corner is swapped for the moving orange trace, unless the
+   visitor has reduced motion on, in which case the static mark stays. */
 export function HMark({ size = 40, stroke = "#fff", trace = true }) {
-  const ref = useRef(null);
+  const traceRef = useRef(null);
+  const cornerRef = useRef(null);
   useEffect(() => {
-    const p = ref.current;
-    if (!p) return;
+    const p = traceRef.current;
+    const corner = cornerRef.current;
+    if (!p || !corner) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const len = p.getTotalLength();
     const dash = len * 0.14;
     p.style.strokeDasharray = `${dash} ${len - dash}`;
+    p.style.visibility = "visible";
+    corner.style.visibility = "hidden";
     const anim = p.animate(
       [{ strokeDashoffset: 0 }, { strokeDashoffset: -len }],
       { duration: 4200, iterations: Infinity, easing: "linear" }
     );
-    return () => anim.cancel();
-  }, []);
+    return () => {
+      anim.cancel();
+      p.style.visibility = "hidden";
+      corner.style.visibility = "visible";
+    };
+  }, [trace]);
   return (
     <svg width={size} height={size} viewBox="0 0 100 100" aria-label="Holland Design Group">
-      <path d={H_PATH} fill="none" stroke={stroke} strokeWidth={3.4} strokeLinecap="round" strokeLinejoin="round" />
+      <path d={H_PATH} fill="none" stroke={stroke} strokeWidth={4.9} strokeLinecap="round" strokeLinejoin="round" />
       {trace && (
-        <path ref={ref} d={H_PATH} fill="none" stroke={ORANGE} strokeWidth={3.8} strokeLinecap="round" strokeLinejoin="round"
-          style={{ filter: "drop-shadow(0 0 3px rgba(242,101,34,0.6))" }} />
+        <>
+          <path ref={cornerRef} d={H_CORNER} fill="none" stroke={ORANGE} strokeWidth={4.9} strokeLinejoin="round" />
+          <path ref={traceRef} d={H_PATH} fill="none" stroke={ORANGE} strokeWidth={5.3} strokeLinecap="round" strokeLinejoin="round"
+            style={{ visibility: "hidden", filter: "drop-shadow(0 0 3px rgba(242,101,34,0.6))" }} />
+        </>
       )}
     </svg>
   );
