@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { ArrowRight, Clock, Menu, X } from "lucide-react";
-import { ORANGE, EASE, CAL_URL, TZ } from "../lib/brand.js";
+import { ArrowRight, Menu, X } from "lucide-react";
+import { ORANGE, EASE, CAL_URL } from "../lib/brand.js";
 import { initCal, openCal } from "../lib/cal.js";
 
 /* Booking CTAs (href === CAL_URL) open the Cal.com popup overlay. The click
@@ -67,7 +67,7 @@ function RollText({ children }) {
 export function MetalButton({ children, href = CAL_URL }) {
   return (
     <a href={href} {...bookingProps(href)}
-      className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 text-white overflow-hidden"
+      className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 text-white overflow-hidden"
       style={{ fontSize: 13, fontWeight: 500,
         background: "linear-gradient(115deg, #26262c 0%, #4b4b56 45%, #1b1b20 100%)",
         boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.5), 0 10px 24px -12px rgba(20,20,26,0.55)" }}>
@@ -86,9 +86,9 @@ export function MetalButton({ children, href = CAL_URL }) {
 export function NeonButton({ children, href = "#work" }) {
   return (
     <a href={href} {...bookingProps(href)}
-      className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-[border-color,box-shadow] duration-500"
+      className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-[border-color,box-shadow] duration-500"
       style={{ fontSize: 13, fontWeight: 500, color: "#16161a", borderColor: "rgba(22,22,26,0.18)",
-        background: "rgba(255,255,255,0.55)", backdropFilter: "blur(8px)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
+        background: "rgba(255,255,255,0.86)", backdropFilter: "blur(8px)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
       onMouseEnter={(e) => { e.currentTarget.style.borderColor = ORANGE; e.currentTarget.style.boxShadow = `0 6px 24px -8px ${ORANGE}66`; }}
       onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(22,22,26,0.18)"; e.currentTarget.style.boxShadow = "0 0 0 rgba(242,101,34,0)"; }}>
       <RollText>{children}</RollText>
@@ -97,18 +97,6 @@ export function NeonButton({ children, href = "#work" }) {
       </span>
     </a>
   );
-}
-
-/* Live clock pill for the nav */
-export function ClockPill() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const tick = () => setTime(new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }));
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-  return <span className="flex items-center gap-1.5 text-gray-600" style={{ fontSize: 13 }}><Clock size={14} /> {time} in Oregon</span>;
 }
 
 /* Site nav links — real page routes (the pages themselves come in a later step). */
@@ -165,9 +153,7 @@ export function Nav({ currentPath = "/" }) {
             })}
           </div>
         </div>
-        <div className="hidden md:flex items-center gap-5 pr-1">
-          <span className="hidden lg:block text-gray-600" style={{ fontSize: 13 }}>Booking projects for Q3 2026</span>
-          <ClockPill />
+        <div className="hidden md:flex items-center pr-1">
           <MetalButton>Book a strategy call</MetalButton>
         </div>
         <button onClick={() => setOpen(true)} className="md:hidden flex items-center gap-2 rounded-full bg-gray-900 text-white px-4 py-2.5" style={{ fontSize: 13 }} aria-label="Open menu">
@@ -180,8 +166,7 @@ export function Nav({ currentPath = "/" }) {
           <div className="absolute inset-0 bg-black/80" onClick={() => setOpen(false)} />
           <div className="relative bg-white rounded-2xl mx-3 mb-3 p-6" style={{ animation: "sheetUp 0.5s cubic-bezier(0.32,0.72,0,1)" }}>
             <style>{`@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
-            <div className="flex items-center justify-between mb-8">
-              <ClockPill />
+            <div className="flex items-center justify-end mb-8">
               <button onClick={() => setOpen(false)} className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-900 text-white" aria-label="Close menu"><X size={16} /></button>
             </div>
             <div className="flex flex-col gap-4 mb-8">

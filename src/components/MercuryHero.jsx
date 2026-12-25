@@ -1,14 +1,20 @@
 import React, { useEffect, useRef } from "react";
 
-/* Liquid-chrome mercury hero — raymarched metaballs, raw WebGL, no deps.
-   Orange-dominant / cyan-secondary studio reflections. Seamless loop,
-   honors prefers-reduced-motion. Rendered as an Astro island. */
+/* Liquid-metal hero — raymarched metaballs, raw WebGL, no deps.
+   Dark obsidian chrome with a thin-film (oil-slick) iridescence; honors
+   prefers-reduced-motion. Rendered as an Astro island.
+
+   The canvas is transparent outside the metal (the bone backdrop is CSS), so
+   its alpha doubles as a silhouette. Each frame that silhouette is copied into
+   the [data-hero-mask] canvas, which reveals a white copy of the headline only
+   where the metal is behind it. See the hero markup in pages/index.astro. */
 
 const FRAG = `
 precision highp float;
 uniform float uT;
 uniform vec2 uR;
 uniform vec2 uM;
+uniform vec4 uB; // headline block in uv space: min.xy, max.xy
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
 
@@ -42,65 +48,92 @@ vec3 normalAt(vec3 p, float t){
   ));
 }
 
-/* fake studio environment: bone gradient, two softboxes, one orange brand card */
+/* dark studio: charcoal falloff, thin softboxes, one orange brand card */
 vec3 env(vec3 d){
   float y = d.y*0.5 + 0.5;
-  vec3 c = mix(vec3(0.16,0.16,0.18), vec3(1.05,1.05,1.04), pow(y, 1.6));
-  c += vec3(1.0) * 1.25 * (1.0 - smoothstep(0.00, 0.16, abs(d.y - 0.42)));            // key softbox (hot)
-  c += vec3(1.0) * 0.55 * (1.0 - smoothstep(0.00, 0.10, abs(d.y + 0.25)));            // low strip light
-  c += vec3(0.98) * 0.50 * (1.0 - smoothstep(0.00, 0.40, length(d.xz - vec2(0.7,0.4))));// fill
-  c += vec3(0.95,0.40,0.13) * 0.30 * (1.0 - smoothstep(0.0, 0.50, length(d.xy - vec2(-0.85,0.1)))); // orange brand card (#F26522)
-  c += vec3(0.34,0.84,1.00) * 0.16 * (1.0 - smoothstep(0.0, 0.42, length(d.xy - vec2(0.75,-0.35)))); // cyan secondary glint
+  vec3 c = mix(vec3(0.015,0.015,0.020), vec3(0.20,0.20,0.23), pow(y, 2.2));
+  c += vec3(1.0) * 0.85 * (1.0 - smoothstep(0.00, 0.13, abs(d.y - 0.46)));            // key softbox
+  c += vec3(0.9,0.95,1.0) * 0.22 * (1.0 - smoothstep(0.00, 0.08, abs(d.y + 0.28)));  // low strip light
+  c += vec3(0.95,0.40,0.13) * 0.55 * (1.0 - smoothstep(0.0, 0.60, length(d.xy - vec2(-0.85,0.1)))); // orange brand card (#F26522)
   return c;
 }
 
-vec3 background(vec2 uv){
-  vec3 c = mix(vec3(0.952,0.951,0.944), vec3(0.885,0.890,0.905), smoothstep(0.1,1.0,uv.y));
-  c -= 0.06 * length(uv - 0.5); // vignette
-  return c;
+/* thin-film interference: path difference vs. red/green/blue wavelengths (nm) */
+vec3 film(float thickness, float cosT){
+  float c2 = sqrt(1.0 - (1.0 - cosT*cosT) / (1.38*1.38)); // refraction inside the film
+  vec3 phase = 4.0 * 3.14159 * 1.38 * thickness * c2 / vec3(650.0, 545.0, 450.0);
+  return 0.5 - 0.5*cos(phase);
+}
+
+float relLum(vec3 c){
+  return dot(pow(clamp(c, 0.0, 1.0), vec3(2.2)), vec3(0.2126, 0.7152, 0.0722));
+}
+
+vec3 shade(vec3 p, vec3 rd, float t, vec2 uv){
+  vec3 n = normalAt(p, t);
+  vec3 r = reflect(rd, n);
+  float cosT = max(dot(n, -rd), 0.0);
+  float fres = pow(1.0 - cosT, 2.6);
+
+  // film drains and swirls slowly over the surface
+  float th = 330.0 + 95.0*n.y
+    + 60.0*sin(1.7*p.x + 1.3*p.y + t*0.35)
+    + 35.0*sin(3.1*p.y - 2.2*p.x + 1.4*p.z - t*0.27);
+  vec3 irid = film(th, cosT);
+  // hold green back so the film stays in brand: ember, violet, steel blue
+  irid.g = min(irid.g, mix(0.42*irid.r, 0.85, irid.b*irid.b));
+  irid = mix(vec3(dot(irid, vec3(0.333))), irid, 0.72);
+
+  vec3 col = env(r) * mix(vec3(0.75), 0.45 + 0.95*irid, 0.70);
+  col += irid * (0.03 + 0.50*fres);            // color gathers at the grazing edges
+  float spec1 = pow(max(dot(r, normalize(vec3(0.4,0.8,0.5))), 0.0), 90.0);
+  float spec2 = pow(max(dot(r, normalize(vec3(-0.6,0.3,0.7))), 0.0), 140.0);
+  col += spec1 * 0.55 + spec2 * vec3(1.0,0.55,0.22) * 0.50;
+
+  // Behind the headline, roll luminance off below 0.18 so white type always
+  // keeps at least 4.5:1, even when a highlight slides under it.
+  col = clamp(col, 0.0, 1.0);
+  vec2 q = smoothstep(uB.xy - 0.06, uB.xy, uv) * (1.0 - smoothstep(uB.zw, uB.zw + 0.06, uv));
+  float L = relLum(col);
+  vec3 calm = col * pow(1.0 / (1.0 + L/0.17), 1.0/2.2);
+  return mix(col, calm, q.x*q.y);
 }
 
 void main(){
   vec2 uv = gl_FragCoord.xy / uR;
-  vec2 sp = (gl_FragCoord.xy - 0.5*uR) / uR.y;
+  // pull the camera back on portrait screens so the whole form stays in frame
+  float zoom = max(1.0, 1.25 * uR.y / uR.x);
+  vec2 sp = (gl_FragCoord.xy - 0.5*uR) / uR.y * zoom;
 
   float t = uT;
   vec3 ro = vec3(uM.x*0.25, uM.y*0.15, 3.1);
   vec3 rd = normalize(vec3(sp - vec2(uM.x*0.08, uM.y*0.05), -1.6));
 
-  float dist = 0.0;
+  float dist = 1.2;      // nothing is closer to the camera than this
   float d;
   vec3 p;
   bool hit = false;
-  for (int i = 0; i < 72; i++){
+  float near = 1e3;      // closest approach, in pixels, for edge antialiasing
+  vec3 nearP = ro;
+  float px = zoom / (uR.y * 1.6);
+  for (int i = 0; i < 56; i++){
     p = ro + rd*dist;
     d = map(p, t);
     if (d < 0.002){ hit = true; break; }
+    float gap = d / (max(dist, 0.5) * px);
+    if (gap < near){ near = gap; nearP = p; }
     dist += d * 0.9;
-    if (dist > 7.0) break;
+    if (dist > 5.2) break; // past the back of the form
   }
 
-  vec3 col;
-  if (hit){
-    vec3 n = normalAt(p, t);
-    vec3 r = reflect(rd, n);
-    col = env(r);
-    float fres = pow(1.0 - max(dot(n, -rd), 0.0), 3.0);
-    col = col * mix(0.62, 1.18, fres);           // deeper core, hotter grazing edges
-    col += fres * vec3(0.95,0.97,1.0) * 0.28;    // rim
-    float spec1 = pow(max(dot(r, normalize(vec3(0.4,0.8,0.5))), 0.0), 90.0);
-    float spec2 = pow(max(dot(r, normalize(vec3(-0.6,0.3,0.7))), 0.0), 140.0);
-    col += spec1 * 0.55 + spec2 * vec3(1.0,0.55,0.22) * 0.42; // warm orange glint
-    col = pow(col, vec3(1.08));                  // slight contrast curve — keeps it metallic
+  float grain = hash(gl_FragCoord.xy + fract(uT)) - 0.5;
+  float a = hit ? 1.0 : 1.0 - smoothstep(0.0, 1.5, near);
+  if (a > 0.0){
+    vec3 col = shade(hit ? p : nearP, rd, t, uv) + grain*0.03;
+    gl_FragColor = vec4(clamp(col, 0.0, 1.0) * a, a); // premultiplied
   } else {
-    col = background(uv);
-    // soft contact shadow under the mass
-    float sh = exp(-3.0*length(sp - vec2(0.0,-0.05)));
-    col -= sh * 0.05;
+    gl_FragColor = vec4(0.0, 0.0, 0.0, max(grain, 0.0) * 0.03);
   }
-
-  col += (hash(gl_FragCoord.xy + fract(uT)) - 0.5) * 0.035;
-  gl_FragColor = vec4(col, 1.0);
 }
 `;
 
@@ -116,7 +149,7 @@ function MercuryCanvas() {
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return;
-    const gl = canvas.getContext("webgl", { antialias: false });
+    const gl = canvas.getContext("webgl", { antialias: false, alpha: true, premultipliedAlpha: true });
     if (!gl) return;
 
     const compile = (type, src) => {
@@ -141,6 +174,33 @@ function MercuryCanvas() {
     const uT = gl.getUniformLocation(prog, "uT");
     const uR = gl.getUniformLocation(prog, "uR");
     const uM = gl.getUniformLocation(prog, "uM");
+    const uB = gl.getUniformLocation(prog, "uB");
+
+    const invert = document.querySelector("[data-hero-invert]");
+    const mask = invert?.querySelector("[data-hero-mask]");
+    const mctx = mask?.getContext("2d");
+
+    /* Paint the metal's silhouette (white on black) for the headline block.
+       Must run in the same task as drawArrays, while the GL buffer is intact. */
+    const paintMask = (c, b) => {
+      if (!mctx || !b.width || !c.width) return;
+      const w = Math.ceil(b.width);
+      const h = Math.ceil(b.height);
+      if (mask.width !== w || mask.height !== h) {
+        mask.width = w;
+        mask.height = h;
+      }
+      const k = canvas.width / c.width;
+      mctx.globalCompositeOperation = "copy";
+      mctx.drawImage(canvas, (b.left - c.left) * k, (b.top - c.top) * k, b.width * k, b.height * k, 0, 0, w, h);
+      mctx.globalCompositeOperation = "source-in";
+      mctx.fillStyle = "#fff";
+      mctx.fillRect(0, 0, w, h);
+      mctx.globalCompositeOperation = "destination-over";
+      mctx.fillStyle = "#000";
+      mctx.fillRect(0, 0, w, h);
+      invert.style.visibility = "visible";
+    };
 
     /* raymarching is heavier than the prism shader — render at lower
        internal resolution; chrome stays sharp because it's all gradients */
@@ -155,7 +215,6 @@ function MercuryCanvas() {
       }
     };
     resize();
-    window.addEventListener("resize", resize);
 
     const onMove = (e) => {
       mouse.current.tx = (e.clientX / window.innerWidth) * 2 - 1;
@@ -175,14 +234,24 @@ function MercuryCanvas() {
       gl.uniform1f(uT, t);
       gl.uniform2f(uR, canvas.width, canvas.height);
       gl.uniform2f(uM, m.x, m.y);
+      const c = canvas.getBoundingClientRect();
+      const b = invert?.getBoundingClientRect();
+      if (b) {
+        gl.uniform4f(uB,
+          (b.left - c.left) / c.width, 1 - (b.bottom - c.top) / c.height,
+          (b.right - c.left) / c.width, 1 - (b.top - c.top) / c.height);
+      }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
+      if (b) paintMask(c, b);
       if (!reduced) raf = requestAnimationFrame(frame);
     };
     frame();
+    // the animated loop picks up size changes itself; a still frame needs a redraw
+    if (reduced) window.addEventListener("resize", frame);
 
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", frame);
       window.removeEventListener("mousemove", onMove);
     };
   }, []);

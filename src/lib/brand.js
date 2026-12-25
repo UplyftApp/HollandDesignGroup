@@ -10,6 +10,3 @@ export const EASE = "cubic-bezier(0.25,0.1,0.25,1)";
 // the Cal embed hasn't loaded). CAL_LINK is the cal path the popup embed opens.
 export const CAL_URL = "https://cal.com/hollanddesigngroup/quick-chat";
 export const CAL_LINK = "hollanddesigngroup/quick-chat";
-
-// Timezone for the live clock in the nav/footer.
-export const TZ = "America/Los_Angeles";
