@@ -152,7 +152,7 @@ export function Nav({ currentPath = "/" }) {
       <nav className="flex items-center justify-between rounded-full bg-white"
         style={{ padding: 5, boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 12px 32px -20px rgba(20,20,26,0.35)" }}>
         <div className="flex items-center gap-6">
-          <a href="/" aria-label="Holland Design Group — home" className="flex items-center justify-center w-11 h-11 rounded-full bg-gray-900"><HMark size={26} stroke="#fff" /></a>
+          <a href="/" aria-label="Holland Design Group, home" className="flex items-center justify-center w-11 h-11 rounded-full bg-gray-900"><HMark size={26} stroke="#fff" /></a>
           <div className="hidden md:flex items-center gap-6">
             {NAV_LINKS.map((l) => {
               const active = routeActive(currentPath, l.href);

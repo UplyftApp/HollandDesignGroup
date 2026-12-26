@@ -41,8 +41,8 @@ export default function ContactForm() {
       name: fd.get("name"),
       email: fd.get("email"),
       message: fd.get("message"),
-      interested_in: interests.join(", ") || "—",
-      subject: "New enquiry — Holland Design Group",
+      interested_in: interests.join(", ") || "Not specified",
+      subject: "New enquiry | Holland Design Group",
     };
 
     setStatus("submitting");
@@ -65,7 +65,7 @@ export default function ContactForm() {
         <span className="flex items-center justify-center w-12 h-12 rounded-full mb-5" style={{ background: "rgba(242,101,34,0.12)" }}>
           <Check size={22} style={{ color: ORANGE }} />
         </span>
-        <h3 className="font-medium text-gray-900 mb-2" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>Thanks — message received.</h3>
+        <h3 className="font-medium text-gray-900 mb-2" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>Thanks, message received.</h3>
         <p className="text-gray-600" style={{ fontSize: 14, lineHeight: 1.6 }}>
           We'll get back to you within one business day. For anything urgent, email{" "}
           <a href="mailto:hello@hollanddesigngroup.com" className="text-gray-900 underline">hello@hollanddesigngroup.com</a>.

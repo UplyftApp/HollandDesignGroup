@@ -3,7 +3,7 @@ import Base from "../../layouts/Base.astro";
 import { MetalButton } from "../../components/ui.jsx";
 import { getCaseStudies } from "../../lib/content.js";
 
-// One static page per published project (all 10). Each page also gets its
+// One static page per published project. Each page also gets its
 // previous / next neighbors (wrapping around the ends) for the bottom nav.
 export async function getStaticPaths() {
   const studies = (await getCaseStudies()).filter((cs) => cs.slug && cs.published !== false);
@@ -27,7 +27,7 @@ const { cs, prev, next } = Astro.props;
 const hasBody = Array.isArray(cs.body) && cs.body.length > 0;
 ---
 
-<Base title={`${cs.title} — Holland Design Group`} description={cs.desc}>
+<Base title={`${cs.title} | Holland Design Group`} description={cs.desc}>
   <article class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content pt-28 sm:pt-32 pb-24">
     <a href="/work" class="font-mono uppercase tracking-widest text-gray-500 hover:text-gray-900 transition-colors" style="font-size:11px">← All work</a>
 
@@ -44,12 +44,12 @@ const hasBody = Array.isArray(cs.body) && cs.body.length > 0;
     <div class="relative mb-6 sm:mb-8">
       {cs.image && (
         <div class="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden="true">
-          <img src={cs.image} referrerpolicy="no-referrer" class="w-[90%] h-[82%] object-cover blur-3xl opacity-30 scale-105" />
+          <img src={cs.image.small} alt="" referrerpolicy="no-referrer" class="w-[90%] h-[82%] object-cover blur-3xl opacity-30 scale-105" />
         </div>
       )}
       <div class="relative clay-frame" style="aspect-ratio:16/9">
         <div class="inner" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
-          {cs.image && <img src={cs.image} alt={cs.title} referrerpolicy="no-referrer" class="w-full h-full object-cover" />}
+          {cs.image && <img src={cs.image.src} srcset={cs.image.srcset} sizes="(min-width:1440px) 1330px, 100vw" alt={cs.title} referrerpolicy="no-referrer" class="w-full h-full object-cover" />}
           {cs.video && <video src={cs.video} autoplay muted loop playsinline class="w-full h-full object-cover"></video>}
         </div>
       </div>
@@ -60,11 +60,24 @@ const hasBody = Array.isArray(cs.body) && cs.body.length > 0;
     )}
 
     {hasBody && (
-      <div class="max-w-2xl mt-14 sm:mt-16 flex flex-col gap-10 sm:gap-12">
+      <div class="mt-14 sm:mt-16 flex flex-col gap-10 sm:gap-12">
         {cs.body.map((section) => (
-          <div>
+          <div class={section.image ? "max-w-[800px]" : "max-w-2xl"}>
             {section.heading && <h2 class="font-medium text-gray-900 mb-3" style="font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.15;letter-spacing:-0.02em">{section.heading}</h2>}
-            {section.text && <p class="text-gray-700" style="font-size:16px;line-height:1.7">{section.text}</p>}
+            {section.text && [section.text].flat().map((t) => <p class="text-gray-700 mb-4 last:mb-0" style="font-size:16px;line-height:1.7">{t}</p>)}
+            {section.list && (
+              <ul class="flex flex-col gap-2.5 text-gray-700" style="font-size:16px;line-height:1.7">
+                {section.list.map((li) => (
+                  <li class="flex items-start gap-3"><span class="mt-[11px] w-1.5 h-1.5 rounded-full flex-shrink-0 bg-gray-900"></span><span>{li}</span></li>
+                ))}
+              </ul>
+            )}
+            {section.image && (
+              <figure>
+                <img src={section.image.src} srcset={section.image.srcset} sizes="(min-width:860px) 800px, 100vw" alt={section.alt || ""} loading="lazy" referrerpolicy="no-referrer" class="w-full rounded-2xl bg-gray-100" style="aspect-ratio:4/3;object-fit:cover" />
+                {section.caption && <figcaption class="font-mono text-gray-500 mt-3" style="font-size:12px">{section.caption}</figcaption>}
+              </figure>
+            )}
           </div>
         ))}
       </div>
