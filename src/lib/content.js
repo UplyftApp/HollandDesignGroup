@@ -6,6 +6,7 @@
    no page or component changes needed.
    ============================================================ */
 
+import { getImage } from "astro:assets";
 import { getSanityContent } from "./sanity.js";
 
 const USE_SANITY = false; // flip to true once Sanity is configured (see sanity.js)
@@ -33,16 +34,21 @@ const CREDIT_TIERS = [
 
 const CREDIT_MENU = [["Design audit", "6 credits"], ["Landing page", "12 credits"], ["PDP redesign", "10 credits"], ["Email template", "4 credits"]];
 
-// Dribbble CDN base — image paths below are appended to this.
-const CDN = "https://cdn.dribbble.com/";
-// Every upload is 1600px wide, so 1600 is the largest size we ever request or show.
-// The browser picks the smallest size that stays sharp in the space it has.
-const sized = (path, w) => `${CDN}${path}?resize=${w}x0`;
-const picture = (path) => ({
-  src: sized(path, 1600),
-  small: sized(path, 400),
-  srcset: [400, 800, 1200, 1600].map((w) => `${sized(path, w)} ${w}w`).join(", "),
-});
+// Project images live in src/assets/work, at the size they were uploaded to
+// Dribbble (1600px wide). The build makes smaller WebP copies, so phones only
+// download what they need. 1600 is the largest size we ever show.
+const FILES = import.meta.glob("../assets/work/*.png", { eager: true, import: "default" });
+const WIDTHS = [400, 800, 1200, 1600];
+async function picture(name) {
+  const src = FILES[`../assets/work/${name}`];
+  if (!src) throw new Error(`Missing project image: src/assets/work/${name}`);
+  const sizes = await Promise.all(WIDTHS.map((width) => getImage({ src, width, format: "webp", quality: 80 })));
+  return {
+    src: sizes[3].src,
+    small: sizes[0].src,
+    srcset: sizes.map((s, i) => `${s.src} ${WIDTHS[i]}w`).join(", "),
+  };
+}
 // Fallback gradient shown in the clay frame behind/while the image loads.
 const DEFAULT_TONE = ["#16161a", "#2c2c36"];
 
@@ -53,7 +59,7 @@ const DEFAULT_TONE = ["#16161a", "#2c2c36"];
 const WORK = [
   {
     id: "xero", title: "Xero", slug: "xero", category: "SaaS",
-    img: "userupload/49549006/file/4d2039527b6a7972f89b4746a012d4a2.png",
+    img: "xero.png",
     source: "https://dribbble.com/shots/27870476", tags: ["SaaS", "Web design", "Navigation"],
     desc: "A homepage concept and a rebuilt global navigation for Xero.com.",
     body: [
@@ -65,17 +71,17 @@ const WORK = [
       { heading: "Global navigation", text: [
         "Rebuilt the global navigation and IA for Xero.com. The old nav had real problems. The expanded menu dropped below the fold, so users couldn't see the full set of products and features without scrolling, and discoverability suffered because of it.",
       ] },
-      { image: "userupload/49549140/file/d36488f1dc2f2cd6c7f4e91882fe4509.png", alt: "Xero's previous navigation menus", caption: "Before: the old navigation" },
+      { image: "xero-2.png", alt: "Xero's previous navigation menus", caption: "Before: the old navigation" },
       { text: "The IA was a genuinely collaborative effort. I worked with the CRO team, the design team, project managers, and sales to look at what was actually getting clicked, what wasn't, and where the company wanted to steer people. That data shaped the structure before I touched the UI." },
-      { image: "userupload/49549139/file/ea9858fceaf5d196b85ebedeec06818f.png", alt: "Figma canvas with Xero desktop and mobile navigation states", caption: "In Figma: desktop and mobile states" },
+      { image: "xero-3.png", alt: "Figma canvas with Xero desktop and mobile navigation states", caption: "In Figma: desktop and mobile states" },
       { text: "On the design side I led the homepage UI and the nav itself. Sticky header on scroll so navigation stays available. Hover to activate rather than click, which makes exploring faster. And a darkened background blur overlay behind the expanded menu so the navigation reads cleanly and the focus goes where it should." },
-      { image: "userupload/49549138/file/603c36e6dd18427f737e75f79c8eff04.png", alt: "Xero's new navigation on laptop and phone", caption: "After: the new navigation" },
+      { image: "xero-4.png", alt: "Xero's new navigation on laptop and phone", caption: "After: the new navigation" },
       { heading: "The result", text: "This version won in A/B testing against the old design and is live on the US site today." },
     ],
   },
   {
     id: "thesak", title: "The Sak", slug: "the-sak", category: "Branding",
-    img: "userupload/44403579/file/still-0d8e4a41b88aa10ca8a7b4adf69cbd2c.png",
+    img: "the-sak.png",
     source: "https://dribbble.com/shots/26370564", tags: ["Shopify", "Branding"],
     desc: "Reimagining beautiful handbags with a refreshed DTC experience.",
     // `body` present → renders the full case-study layout.
@@ -94,7 +100,7 @@ const WORK = [
   },
   {
     id: "hatheaven", title: "Hat Heaven", slug: "hat-heaven", category: "UX/UI", published: true,
-    img: "userupload/34612503/file/original-11e24b46e6f779adba479efec86fa28f.png",
+    img: "hat-heaven.png",
     source: "https://dribbble.com/shots/17072325", tags: ["Shopify", "UX/UI"],
     desc: "Website refresh and UX/UI design, with Roswell NYC.",
     body: [
@@ -102,27 +108,29 @@ const WORK = [
       { heading: "The work", text: "We reworked navigation, product discovery, and the product page for a cleaner path to purchase, and delivered a flexible component system the team could keep building on." },
     ],
   },
-  { id: "tb12", title: "TB12", slug: "tb12", category: "Subscription", img: "userupload/12967439/file/original-3ed135384938cb206cecd8accfed7193.png", source: "https://dribbble.com/shots/23614020", tags: ["Shopify", "Subscription"], desc: "Performance supplements & training by Tom Brady." },
-  { id: "supergoop", title: "Supergoop", slug: "supergoop", category: "UX/UI", img: "userupload/44386675/file/still-28008e9fe1d6db26dd4ca277fbc1dc7f.png", source: "https://dribbble.com/shots/26365369", tags: ["Ecommerce", "UX/UI"], desc: "Expandable product imagery and cart enhancements." },
-  { id: "baublebar", title: "BaubleBar", slug: "baublebar", category: "Product", img: "userupload/45170615/file/still-e1031216fec43d248b7c7de612864ccf.png", source: "https://dribbble.com/shots/26607540", tags: ["Ecommerce", "Product"], desc: "A live-preview product customizer experience." },
-  { id: "juliska", title: "Juliska", slug: "juliska", category: "Design system", img: "userupload/45575215/file/c50bbd26b823ef2fa275e2735b51364e.png", source: "https://dribbble.com/shots/26732268", tags: ["Shopify", "Design system"], desc: "A multi-brand redesign with a scalable design system." },
-  { id: "iqbar", title: "IQ Bar", slug: "iqbar", category: "Branding", img: "userupload/12555330/file/original-1a521a283a96087b0611055b4f827b5c.png", source: "https://dribbble.com/shots/23470634", tags: ["Shopify", "Branding"], desc: "Brain & body nutrition, brought to ecommerce." },
-  { id: "bachans", title: "Bachan's", slug: "bachans", category: "eComm", img: "userupload/11453280/file/original-998274d6a7e9e35a73b58017d10156e9.png", source: "https://dribbble.com/shots/23073226", tags: ["Shopify", "Ecommerce"], desc: "Japanese barbecue sauce, a flavorful DTC build." },
-  { id: "misook", title: "Misook", slug: "misook", category: "Web design", img: "userupload/5257902/file/original-03b9af9c44e50061dcce58c5fffc1857.png", source: "https://dribbble.com/shots/20879516", tags: ["Ecommerce", "Web design"], desc: "Defining modern luxury in apparel." },
-  { id: "revo", title: "Revo", slug: "revo", category: "UX/UI", img: "userupload/44801727/file/11c5f784ab5fa69cd790c15dc0b0e44d.png", source: "https://dribbble.com/shots/26492172", tags: ["Ecommerce", "UX/UI"], desc: "Collection filtering update, with clear paths to clarity." },
+  { id: "tb12", title: "TB12", slug: "tb12", category: "Subscription", img: "tb12.png", source: "https://dribbble.com/shots/23614020", tags: ["Shopify", "Subscription"], desc: "Performance supplements & training by Tom Brady." },
+  { id: "supergoop", title: "Supergoop", slug: "supergoop", category: "UX/UI", img: "supergoop.png", source: "https://dribbble.com/shots/26365369", tags: ["Ecommerce", "UX/UI"], desc: "Expandable product imagery and cart enhancements." },
+  { id: "baublebar", title: "BaubleBar", slug: "baublebar", category: "Product", img: "baublebar.png", source: "https://dribbble.com/shots/26607540", tags: ["Ecommerce", "Product"], desc: "A live-preview product customizer experience." },
+  { id: "juliska", title: "Juliska", slug: "juliska", category: "Design system", img: "juliska.png", source: "https://dribbble.com/shots/26732268", tags: ["Shopify", "Design system"], desc: "A multi-brand redesign with a scalable design system." },
+  { id: "iqbar", title: "IQ Bar", slug: "iqbar", category: "Branding", img: "iqbar.png", source: "https://dribbble.com/shots/23470634", tags: ["Shopify", "Branding"], desc: "Brain & body nutrition, brought to ecommerce." },
+  { id: "bachans", title: "Bachan's", slug: "bachans", category: "eComm", img: "bachans.png", source: "https://dribbble.com/shots/23073226", tags: ["Shopify", "Ecommerce"], desc: "Japanese barbecue sauce, a flavorful DTC build." },
+  { id: "misook", title: "Misook", slug: "misook", category: "Web design", img: "misook.png", source: "https://dribbble.com/shots/20879516", tags: ["Ecommerce", "Web design"], desc: "Defining modern luxury in apparel." },
+  { id: "revo", title: "Revo", slug: "revo", category: "UX/UI", img: "revo.png", source: "https://dribbble.com/shots/26492172", tags: ["Ecommerce", "UX/UI"], desc: "Collection filtering update, with clear paths to clarity." },
 ];
 
-// Normalize: build full image URL, default the tone, and treat published as
+// Normalize: build the image sizes, default the tone, and treat published as
 // true unless explicitly set to false.
-const CASE_STUDIES = WORK.map((w) => ({
+// Runs once, the first time a page asks (not at load: the image tool isn't ready yet).
+let studies;
+const localStudies = () => (studies ??= Promise.all(WORK.map(async (w) => ({
   ...w,
-  image: picture(w.img),
-  body: w.body?.map((b) => (b.image ? { ...b, image: picture(b.image) } : b)),
+  image: await picture(w.img),
+  body: w.body && await Promise.all(w.body.map(async (b) => (b.image ? { ...b, image: await picture(b.image) } : b))),
   tone: w.tone || DEFAULT_TONE,
   published: w.published !== false,
-}));
+}))));
 
-const LOCAL = { services: SERVICES, retainerTiers: RETAINER_TIERS, creditTiers: CREDIT_TIERS, creditMenu: CREDIT_MENU, caseStudies: CASE_STUDIES };
+const LOCAL = { services: SERVICES, retainerTiers: RETAINER_TIERS, creditTiers: CREDIT_TIERS, creditMenu: CREDIT_MENU };
 
 /* ---------------- PUBLIC ACCESSORS ---------------- */
 // Pages call these. They return local data now; Sanity later.
@@ -135,9 +143,9 @@ export async function getContent() {
     if (remote?.caseStudies) {
       remote.caseStudies = remote.caseStudies.map((c) => ({ ...c, image: toImage(c.image) }));
     }
-    return { ...LOCAL, ...remote }; // remote overrides local where present
+    return { ...LOCAL, caseStudies: await localStudies(), ...remote }; // remote overrides local where present
   }
-  return LOCAL;
+  return { ...LOCAL, caseStudies: await localStudies() };
 }
 
 export async function getCaseStudies() {

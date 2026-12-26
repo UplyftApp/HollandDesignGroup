@@ -15,11 +15,11 @@ const buttonLabel = "View Project";
 <a href={href} class="group cursor-pointer block">
   <div class="clay-frame" style="aspect-ratio:4/3">
     <div class="inner relative" style={`background:linear-gradient(135deg,${cs.tone[0]},${cs.tone[1]})`}>
-      {cs.image && <img src={cs.image.src} srcset={cs.image.srcset} sizes="(min-width:1024px) 580px, (min-width:768px) 66vw, 134vw" alt={cs.title} loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />}
+      {cs.image && <img src={cs.image.src} srcset={cs.image.srcset} sizes="(min-width:1024px) 580px, (min-width:768px) 66vw, 92vw" alt={cs.title} loading="lazy" referrerpolicy="no-referrer" class="w-full h-full object-cover" />}
 
       {/* Category badge */}
       {cs.category && (
-        <span class="absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest text-gray-800" style="font-size:9px;background:rgba(255,255,255,0.85);backdrop-filter:blur(6px)">{cs.category}</span>
+        <span class="absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest text-gray-800" style="font-size:9px;background:rgba(255,255,255,0.92)">{cs.category}</span>
       )}
 
       {/* CTA pill. Resting state always shows the white arrow; on touch / small

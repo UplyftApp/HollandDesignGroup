@@ -105,7 +105,7 @@ export function NeonButton({ children, href = "#work" }) {
     <a href={href} {...bookingProps(href)}
       className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-[border-color,box-shadow] duration-500"
       style={{ fontSize: 13, fontWeight: 500, color: "#16161a", borderColor: "rgba(22,22,26,0.18)",
-        background: "rgba(255,255,255,0.86)", backdropFilter: "blur(8px)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
+        background: "rgba(255,255,255,0.94)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
       onMouseEnter={(e) => { e.currentTarget.style.borderColor = ORANGE; e.currentTarget.style.boxShadow = `0 6px 24px -8px ${ORANGE}66`; }}
       onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(22,22,26,0.18)"; e.currentTarget.style.boxShadow = "0 0 0 rgba(242,101,34,0)"; }}>
       <RollText>{children}</RollText>
@@ -135,16 +135,16 @@ function routeActive(currentPath, href) {
 export function Nav({ currentPath = "/" }) {
   const [open, setOpen] = useState(false);
 
-  // Warm up the Cal embed once, on idle after first paint, so the first booking
-  // click opens instantly without blocking the hero shader on load.
+  // Fetch the booking popup's code on the visitor's first scroll, tap or key
+  // press, so it never competes with the page itself while it loads.
   useEffect(() => {
-    const ric = window.requestIdleCallback;
-    if (ric) {
-      const id = ric(() => initCal(), { timeout: 3000 });
-      return () => window.cancelIdleCallback?.(id);
-    }
-    const t = setTimeout(() => initCal(), 1500);
-    return () => clearTimeout(t);
+    const events = ["pointerdown", "pointermove", "scroll", "keydown"];
+    const warm = () => {
+      events.forEach((e) => window.removeEventListener(e, warm));
+      initCal();
+    };
+    events.forEach((e) => window.addEventListener(e, warm, { passive: true }));
+    return () => events.forEach((e) => window.removeEventListener(e, warm));
   }, []);
 
   return (

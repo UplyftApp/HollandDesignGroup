@@ -217,7 +217,7 @@ function MercuryCanvas() {
        Must run in the same task as drawArrays, while the GL buffer is intact. */
     const paintInvert = (c, b) => {
       if (!ictx || !b.width || !c.width) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 3);
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
       const w = Math.round(b.width * ratio);
       const h = Math.round(b.height * ratio);
       if (invert.width !== w || invert.height !== h) {
@@ -239,6 +239,7 @@ function MercuryCanvas() {
 
     /* raymarching is heavier than the prism shader — render at lower
        internal resolution; chrome stays sharp because it's all gradients */
+    const touch = window.matchMedia("(pointer: coarse)").matches;
     const dpr = Math.min(window.devicePixelRatio || 1, 1) * 0.85;
     const resize = () => {
       const w = Math.floor(canvas.clientWidth * dpr);
@@ -259,13 +260,20 @@ function MercuryCanvas() {
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let raf = 0;
-    const start = performance.now();
-    const frame = () => {
+    let running = false;
+    let clock = 0; // seconds of animation shown so far; stops while paused
+    let last = 0;
+    const minGap = touch ? 1000 / 30 - 4 : 0; // 30 frames a second on phones and tablets
+    const frame = (now = performance.now()) => {
+      if (running) raf = requestAnimationFrame(frame);
+      if (running && now - last < minGap) return;
+      clock += Math.min(now - last, 100) / 1000;
+      last = now;
       resize();
       const m = mouse.current;
       m.x += (m.tx - m.x) * 0.04; // eased parallax
       m.y += (m.ty - m.y) * 0.04;
-      const t = reduced ? 8.0 : ((performance.now() - start) / 1000) * 0.55; // slowed — heavy mercury
+      const t = reduced ? 8.0 : clock * 0.55; // slowed — heavy mercury
       gl.uniform1f(uT, t);
       gl.uniform2f(uR, canvas.width, canvas.height);
       gl.uniform2f(uM, m.x, m.y);
@@ -278,9 +286,21 @@ function MercuryCanvas() {
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       if (b) paintInvert(c, b);
-      if (!reduced) raf = requestAnimationFrame(frame);
     };
     frame();
+    // animate only while the hero is on screen and the tab is in front
+    let onScreen = true;
+    const update = () => {
+      const go = !reduced && onScreen && !document.hidden;
+      if (go === running) return;
+      running = go;
+      cancelAnimationFrame(raf);
+      if (go) raf = requestAnimationFrame(frame);
+    };
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; update(); });
+    io.observe(canvas);
+    document.addEventListener("visibilitychange", update);
+    update();
     // retrace the headline once the web fonts have swapped in
     let alive = true;
     document.fonts?.ready.then(() => {
@@ -289,12 +309,16 @@ function MercuryCanvas() {
       if (reduced) frame();
     });
     // the animated loop picks up size changes itself; a still frame needs a redraw
-    if (reduced) window.addEventListener("resize", frame);
+    const redraw = () => frame();
+    if (reduced) window.addEventListener("resize", redraw);
 
     return () => {
       alive = false;
+      running = false;
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", frame);
+      io.disconnect();
+      document.removeEventListener("visibilitychange", update);
+      window.removeEventListener("resize", redraw);
       window.removeEventListener("mousemove", onMove);
     };
   }, []);

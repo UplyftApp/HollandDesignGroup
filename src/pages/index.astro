@@ -4,6 +4,7 @@ import MercuryHero from "../components/MercuryHero.jsx";
 import HeroCopy from "../components/HeroCopy.astro";
 import { MetalButton, NeonButton, EngagementTiers } from "../components/ui.jsx";
 import WorkCard from "../components/WorkCard.astro";
+import Community from "../components/Community.astro";
 import { getContent } from "../lib/content.js";
 
 const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await getContent();
@@ -54,7 +55,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
             HDG pairs ecommerce strategy with senior-level execution. One studio, from research and
             positioning through design systems and dev-ready handoff, without agency overhead.
           </p>
-          <div><NeonButton client:visible href="#contact">About the studio</NeonButton></div>
+          <div><NeonButton client:visible href="/about">About the studio</NeonButton></div>
         </div>
         <div class="clay-frame" style="aspect-ratio:3/2"><div class="inner" style="background:linear-gradient(135deg,#16161a,#2c2c36)"></div></div>
       </div>
@@ -105,6 +106,9 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
       </div>
     </div>
   </section>
+
+  <!-- ================= COMMUNITY ================= -->
+  <Community />
 
   <!-- ================= CONTACT ================= -->
   <section id="contact" class="pt-16 sm:pt-24 pb-10" style="background:#16161A">
