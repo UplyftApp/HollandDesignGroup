@@ -5,9 +5,9 @@ import React, { useEffect, useRef } from "react";
    prefers-reduced-motion. Rendered as an Astro island.
 
    The canvas is transparent outside the metal (the bone backdrop is CSS), so
-   its alpha doubles as a silhouette. Each frame that silhouette is copied into
-   the [data-hero-mask] canvas, which reveals a white copy of the headline only
-   where the metal is behind it. See the hero markup in pages/index.astro. */
+   its alpha doubles as a silhouette. Each frame the [data-hero-invert] canvas
+   draws a white copy of the headline clipped to that silhouette, on top of the
+   ink headline. No CSS blend modes: iOS drops them over a WebGL canvas. */
 
 const FRAG = `
 precision highp float;
@@ -177,29 +177,64 @@ function MercuryCanvas() {
     const uB = gl.getUniformLocation(prog, "uB");
 
     const invert = document.querySelector("[data-hero-invert]");
-    const mask = invert?.querySelector("[data-hero-mask]");
-    const mctx = mask?.getContext("2d");
+    const ictx = invert?.getContext("2d");
+    const copy = invert?.parentElement;
+    const type = document.createElement("canvas"); // white headline, drawn once per layout
+    const tctx = type.getContext("2d");
+    let typeDirty = true;
 
-    /* Paint the metal's silhouette (white on black) for the headline block.
+    /* Trace the real headline in white, one character at a time at the position
+       the browser laid it out, so wrapping, kerning and tracking always match. */
+    const paintType = (b, w, h) => {
+      type.width = w; // also clears it
+      type.height = h;
+      tctx.setTransform(w / b.width, 0, 0, h / b.height, 0, 0);
+      tctx.fillStyle = "#fff";
+      tctx.textBaseline = "alphabetic";
+      const walker = document.createTreeWalker(copy, NodeFilter.SHOW_TEXT);
+      const range = document.createRange();
+      while (walker.nextNode()) {
+        const node = walker.currentNode;
+        const cs = getComputedStyle(node.parentElement);
+        tctx.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+        const fm = tctx.measureText("H");
+        const asc = fm.fontBoundingBoxAscent;
+        const desc = fm.fontBoundingBoxDescent;
+        for (let i = 0; i < node.length; i++) {
+          const ch = node.data[i];
+          if (!ch.trim()) continue;
+          range.setStart(node, i);
+          range.setEnd(node, i + 1);
+          const r = range.getBoundingClientRect();
+          if (!r.width) continue;
+          const y = r.top - b.top + (r.height - asc - desc) / 2 + asc;
+          tctx.fillText(cs.textTransform === "uppercase" ? ch.toUpperCase() : ch, r.left - b.left, y);
+        }
+      }
+    };
+
+    /* Clip the white headline to the metal's silhouette.
        Must run in the same task as drawArrays, while the GL buffer is intact. */
-    const paintMask = (c, b) => {
-      if (!mctx || !b.width || !c.width) return;
-      const w = Math.ceil(b.width);
-      const h = Math.ceil(b.height);
-      if (mask.width !== w || mask.height !== h) {
-        mask.width = w;
-        mask.height = h;
+    const paintInvert = (c, b) => {
+      if (!ictx || !b.width || !c.width) return;
+      const ratio = Math.min(window.devicePixelRatio || 1, 3);
+      const w = Math.round(b.width * ratio);
+      const h = Math.round(b.height * ratio);
+      if (invert.width !== w || invert.height !== h) {
+        invert.width = w;
+        invert.height = h;
+        typeDirty = true;
+      }
+      if (typeDirty) {
+        paintType(b, w, h);
+        typeDirty = false;
       }
       const k = canvas.width / c.width;
-      mctx.globalCompositeOperation = "copy";
-      mctx.drawImage(canvas, (b.left - c.left) * k, (b.top - c.top) * k, b.width * k, b.height * k, 0, 0, w, h);
-      mctx.globalCompositeOperation = "source-in";
-      mctx.fillStyle = "#fff";
-      mctx.fillRect(0, 0, w, h);
-      mctx.globalCompositeOperation = "destination-over";
-      mctx.fillStyle = "#000";
-      mctx.fillRect(0, 0, w, h);
-      invert.style.visibility = "visible";
+      ictx.globalCompositeOperation = "source-over";
+      ictx.clearRect(0, 0, w, h);
+      ictx.drawImage(canvas, (b.left - c.left) * k, (b.top - c.top) * k, b.width * k, b.height * k, 0, 0, w, h);
+      ictx.globalCompositeOperation = "source-in";
+      ictx.drawImage(type, 0, 0);
     };
 
     /* raymarching is heavier than the prism shader — render at lower
@@ -242,14 +277,22 @@ function MercuryCanvas() {
           (b.right - c.left) / c.width, 1 - (b.top - c.top) / c.height);
       }
       gl.drawArrays(gl.TRIANGLES, 0, 3);
-      if (b) paintMask(c, b);
+      if (b) paintInvert(c, b);
       if (!reduced) raf = requestAnimationFrame(frame);
     };
     frame();
+    // retrace the headline once the web fonts have swapped in
+    let alive = true;
+    document.fonts?.ready.then(() => {
+      if (!alive) return;
+      typeDirty = true;
+      if (reduced) frame();
+    });
     // the animated loop picks up size changes itself; a still frame needs a redraw
     if (reduced) window.addEventListener("resize", frame);
 
     return () => {
+      alive = false;
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", frame);
       window.removeEventListener("mousemove", onMove);
