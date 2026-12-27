@@ -7,15 +7,16 @@ import WorkCard from "../components/WorkCard.astro";
 import Community from "../components/Community.astro";
 import ClientLogos from "../components/ClientLogos.astro";
 import PhotoFrame from "../components/PhotoFrame.astro";
+import BrandIcon from "../components/BrandIcon.astro";
 import Tools from "../components/Tools.astro";
 import { getContent } from "../lib/content.js";
 
 const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await getContent();
 // Home shows a teaser of the first published projects; full list lives at /work.
 const approach = [
-  { title: "Mobile first", text: "We design the phone screen first, because that's where most people shop. Desktop builds up from there." },
-  { title: "Built to sell", text: "Product pages, filters, carts and checkout get the most attention. Every choice should make it easier to buy." },
-  { title: "Software made clear", text: "For SaaS, we turn complex products into simple stories, with navigation that helps people find what they need." },
+  { icon: "phone", title: "Mobile first", text: "We design the phone screen first, because that's where most people shop. Desktop builds up from there." },
+  { icon: "convert", title: "Built to convert", text: "We start with strategy: where shoppers drop off, and why. Then we design product pages, carts and checkout to raise your conversion rate." },
+  { icon: "code", title: "Software made clear", text: "For SaaS, we turn complex products into simple stories, with navigation that helps people find what they need." },
 ];
 const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6);
 ---
@@ -53,29 +54,30 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
         <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gray-900 text-white font-semibold" style="font-size:11px">1</span>
         <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">The studio</span>
       </div>
-      <h2 class="font-medium text-gray-900 mb-12 sm:mb-16 lg:mb-24" style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+        <div class="flex flex-col gap-8">
+          <h2 class="font-medium text-gray-900 " style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">
         Mobile-first design
         <br class="hidden sm:block" /><span class="sm:hidden"> </span>
         for ecommerce and SaaS.
       </h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 items-end">
-        <PhotoFrame name="studio-1" alt="Brad Holland's desk in the studio" ratio="438/346" tone="#1c2230,#2e4a5e" />
-        <div class="flex flex-col gap-8 self-start">
-          <p class="font-medium text-gray-900" style="font-size:17px;line-height:1.65">
-            Shopify stores and SaaS sites are what we do most. One senior designer takes yours from
-            research and strategy through to dev-ready handoff, without agency overhead.
+          <p class="font-medium text-gray-900 max-w-xl" style="font-size:17px;line-height:1.65">
+            You get strategy, conversion rate optimization (CRO) and world-class design from one
+            senior designer, from first research to dev-ready handoff, without agency overhead.
           </p>
           <div><NeonButton client:visible href="/about">About the studio</NeonButton></div>
         </div>
-        <PhotoFrame name="studio-2" alt="Work in progress in the studio" />
+        <div class="w-full lg:max-w-xl lg:justify-self-end">
+          <PhotoFrame name="studio-1" alt="Brad Holland at a desk in the studio, working on a laptop" ratio="3/2" focus="100% 50%" sizes="(min-width:1024px) 560px, 92vw" />
+        </div>
       </div>
 
       <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mt-14 sm:mt-16 lg:mt-24">
         {approach.map((a) => (
           <li class="border-t pt-6" style="border-color:rgba(20,20,26,0.14)">
-            <h3 class="font-semibold text-gray-900 mb-2" style="font-size:16px">{a.title}</h3>
-            <p class="text-gray-600" style="font-size:14px;line-height:1.65">{a.text}</p>
+            <BrandIcon name={a.icon} />
+            <h3 class="font-semibold text-gray-900 mt-6 mb-2" style="font-size:18px">{a.title}</h3>
+            <p class="text-gray-600" style="font-size:16px;line-height:1.7">{a.text}</p>
           </li>
         ))}
       </ul>

@@ -14,8 +14,8 @@ const USE_SANITY = false; // flip to true once Sanity is configured (see sanity.
 /* ---------------- LOCAL FALLBACK DATA ---------------- */
 
 const SERVICES = [
-  { id: "shopify", title: "Premium Shopify ecommerce", desc: "Theme architecture, PDP and CRO design, and scalable design systems built for high-AOV brands.", meta: "Themes · PDP · CRO" },
-  { id: "saas", title: "SaaS marketing sites", desc: "Conversion-focused marketing sites and product pages that make complex software feel obvious.", meta: "Marketing · Product UI" },
+  { id: "shopify", title: "Premium Shopify ecommerce", desc: "Strategy, CRO and design for product pages, carts and checkout, built to raise your conversion rate.", meta: "Themes · PDP · CRO" },
+  { id: "saas", title: "SaaS marketing sites", desc: "Marketing sites and product pages that make complex software clear and turn more visitors into signups.", meta: "Marketing · CRO" },
   { id: "systems", title: "Design systems", desc: "Tokenized, documented component systems your team can ship with, from Figma to production.", meta: "Tokens · Components" },
   { id: "handoff", title: "Design-to-code handoff", desc: "Pixel-faithful HTML/CSS builds and annotated specs so nothing gets lost between design and dev.", meta: "Figma → HTML" },
 ];
