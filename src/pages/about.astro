@@ -1,12 +1,16 @@
 ---
 import Base from "../layouts/Base.astro";
+import Award from "../components/Award.astro";
+import Mission from "../components/Mission.astro";
 import PhotoFrame from "../components/PhotoFrame.astro";
 import { MetalButton, HMark } from "../components/ui.jsx";
 import { photo } from "../lib/photos.js";
+import { getCaseStudy } from "../lib/content.js";
 
-// TODO(brad): swap for your personal LinkedIn profile.
-const LINKEDIN = "https://www.linkedin.com/company/holland-design-group/";
+const LINKEDIN = "https://www.linkedin.com/in/brad-holland/";
 const DRIBBBLE = "https://dribbble.com/bradholland";
+
+const { award } = await getCaseStudy("supergoop");
 
 const LIFE = [
   { name: "life-1", alt: "Brad Holland away from the desk" },
@@ -65,6 +69,8 @@ const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5
         </div>
       </div>
 
+      <Award award={award} class="mt-16 sm:mt-20 lg:mt-28" />
+
       {life.length > 0 && (
         <div class="mt-16 sm:mt-20 lg:mt-28">
           <h2 class="font-medium text-gray-900 mb-8 sm:mb-10" style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">Away from the desk</h2>
@@ -79,6 +85,8 @@ const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5
       )}
     </div>
   </section>
+
+  <Mission />
 
   <section class="py-16 sm:py-20 lg:py-24" style="background:#EBEBE8">
     <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content flex flex-col lg:flex-row lg:items-end justify-between gap-8">

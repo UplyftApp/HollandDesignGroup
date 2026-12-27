@@ -22,6 +22,10 @@ const buttonLabel = "View Project";
         <span class="absolute top-3 right-3 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest text-gray-800" style="font-size:9px;background:rgba(255,255,255,0.92)">{cs.category}</span>
       )}
 
+      {cs.award && (
+        <span class="absolute top-3 left-3 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest text-white" style="font-size:9px;background:#16161A">{cs.award.name}</span>
+      )}
+
       {/* CTA pill. Resting state always shows the white arrow; on touch / small
           screens the label is visible too (no hover needed). On desktop it
           collapses to the circle and expands the label on hover. */}

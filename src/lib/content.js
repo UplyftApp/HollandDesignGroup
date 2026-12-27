@@ -109,7 +109,11 @@ const WORK = [
     ],
   },
   { id: "tb12", title: "TB12", slug: "tb12", category: "Subscription", img: "tb12.png", source: "https://dribbble.com/shots/23614020", tags: ["Shopify", "Subscription"], desc: "Performance supplements & training by Tom Brady." },
-  { id: "supergoop", title: "Supergoop", slug: "supergoop", category: "UX/UI", img: "supergoop.png", source: "https://dribbble.com/shots/26365369", tags: ["Ecommerce", "UX/UI"], desc: "Expandable product imagery and cart enhancements." },
+  { id: "supergoop", title: "Supergoop", slug: "supergoop", category: "UX/UI", img: "supergoop.png", source: "https://dribbble.com/shots/26365369", tags: ["Ecommerce", "UX/UI"], desc: "Expandable product imagery and cart enhancements.",
+    award: {
+      year: 2026, name: "Webby Honoree", href: "https://winners.webbyawards.com/2026/websites-and-mobile-sites/general-desktop-mobile-sites/fashion-style-beauty/365052/spf-made-joyful-turning-sun-care-into-a-lifestyle-experience",
+      text: "For the Supergoop! online store, in Fashion, Style & Beauty. I designed it at Roswell NYC, who entered it, and I'm credited on the team.",
+    } },
   { id: "baublebar", title: "BaubleBar", slug: "baublebar", category: "Product", img: "baublebar.png", source: "https://dribbble.com/shots/26607540", tags: ["Ecommerce", "Product"], desc: "A live-preview product customizer experience." },
   { id: "juliska", title: "Juliska", slug: "juliska", category: "Design system", img: "juliska.png", source: "https://dribbble.com/shots/26732268", tags: ["Shopify", "Design system"], desc: "A multi-brand redesign with a scalable design system." },
   { id: "iqbar", title: "IQ Bar", slug: "iqbar", category: "Branding", img: "iqbar.png", source: "https://dribbble.com/shots/23470634", tags: ["Shopify", "Branding"], desc: "Brain & body nutrition, brought to ecommerce." },

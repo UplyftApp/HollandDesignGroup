@@ -1,0 +1,86 @@
+---
+/*
+  About page: mission, who the work is for, and values, on ink.
+  The mission lights up word by word as you scroll. Browsers without
+  scroll-driven animation, and reduced motion, just show it fully lit.
+*/
+const MISSION = "My mission is to design the best-converting Shopify stores for brands people love to buy from.";
+const words = MISSION.split(" ");
+
+// Brands must also be in ClientLogos.astro, so the two pages agree.
+const FOCUS = [
+  { name: "High-end fashion", brands: ["Diane von Furstenberg", "Misook", "The Sak"] },
+  { name: "Luxury", brands: ["Adina Reyter", "Jennie Kwon Designs", "Capucine De Wulf"] },
+  { name: "Health & beauty", brands: ["Supergoop!", "Medik8", "amika"] },
+  { name: "Wellness", brands: ["Calm", "TB12", "Gravity Blankets"] },
+  { name: "Consumer goods", brands: ["Bachan's", "IQBAR", "Zesty Paws"] },
+];
+
+const VALUES = [
+  { title: "It has to sell", text: "Good looks get attention. Clear product pages and an easy checkout get the order. I design for both, and the order comes first." },
+  { title: "Straight answers", text: "You'll hear what I really think, in plain words. If an idea won't help your store, I'll tell you." },
+  { title: "Made to last", text: "You get organized files and reusable parts, so your team can keep building long after launch." },
+  { title: "Good neighbors", text: "I live and work in Corvallis, Oregon. In 2027, I want to build affordable websites for local businesses here too." },
+];
+const line = "border-color:rgba(255,255,255,0.16)";
+const label = "font-mono uppercase tracking-widest";
+---
+
+<section id="mission" class="py-20 sm:py-24 lg:py-36" style="background:#16161A">
+  <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+    <p class={label} style="font-size:11px;color:#F26522">Mission</p>
+    <h2 class="mission font-medium text-white mt-6 sm:mt-8" style="font-size:clamp(2.1rem,6.2vw,5.4rem);line-height:1.08;letter-spacing:-0.035em;text-wrap:balance">
+      {words.map((w, i) => <><span class="word" style={`--i:${(i / words.length).toFixed(3)}`}>{w}</span>{" "}</>)}
+    </h2>
+
+    <div class="mt-20 sm:mt-24 lg:mt-36">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 pb-5">
+        <h3 class={`${label} text-white`} style="font-size:11px">Who I design for</h3>
+        <p class="text-gray-400" style="font-size:13px">Brands I've worked on, including at Roswell NYC</p>
+      </div>
+      <ul class="border-t" style={line}>
+        {FOCUS.map((f) => (
+          <li class="focus-row border-b py-5 sm:py-6 lg:py-7 flex flex-col lg:flex-row lg:items-baseline justify-between gap-2 lg:gap-10" style={line}>
+            <span class="focus-name font-medium text-white" style="font-size:clamp(1.6rem,4vw,3.2rem);line-height:1.1;letter-spacing:-0.03em">{f.name}</span>
+            <span class="text-gray-400 lg:text-right" style="font-size:15px;line-height:1.6">{f.brands.join(", ")}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <div class="mt-20 sm:mt-24 lg:mt-36">
+      <h3 class={`${label} text-white pb-8 sm:pb-10`} style="font-size:11px">What I stand by</h3>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 lg:gap-x-10 gap-y-10">
+        {VALUES.map((v) => (
+          <li>
+            <h4 class="font-medium text-white mb-3" style="font-size:22px;line-height:1.2;letter-spacing:-0.02em">{v.title}</h4>
+            <p class="text-gray-400" style="font-size:15px;line-height:1.65">{v.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .word { white-space: nowrap; }
+  .focus-name { transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1), color 0.3s; }
+  @media (hover: hover) {
+    .focus-row:hover .focus-name { color: #f26522; transform: translateX(12px); }
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .mission { view-timeline: --mission block; }
+      .word {
+        animation: light linear both;
+        animation-timeline: --mission;
+        animation-range: cover calc(18% + var(--i) * 30%) cover calc(24% + var(--i) * 30%);
+      }
+    }
+  }
+  @keyframes light {
+    from { opacity: 0.22; }
+    to { opacity: 1; }
+  }
+</style>

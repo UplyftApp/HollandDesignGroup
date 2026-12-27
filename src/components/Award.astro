@@ -1,0 +1,18 @@
+---
+/*
+  An award, linked to its official listing. Data lives on the project in
+  lib/content.js. Webby's term is "Honoree" (not winner); Roswell NYC entered it.
+*/
+const { award, class: cls = "" } = Astro.props;
+---
+
+<a href={award.href} target="_blank" rel="noopener noreferrer" class:list={["group relative block rounded-2xl bg-white p-6 sm:p-8 lg:p-10", cls]} style="border:1px solid rgba(20,20,26,0.1)">
+  <span class="corner corner-bl" aria-hidden="true"></span>
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-14">
+    <p class="font-medium text-gray-900 lg:whitespace-nowrap" style="font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.08;letter-spacing:-0.03em">{award.year} {award.name}</p>
+    <div class="lg:max-w-md">
+      <p class="text-gray-600" style="font-size:16px;line-height:1.65">{award.text}</p>
+      <p class="font-medium text-gray-900 mt-3 transition-colors duration-300 group-hover:text-gray-500" style="font-size:14px">See it on the Webby site ↗</p>
+    </div>
+  </div>
+</a>
