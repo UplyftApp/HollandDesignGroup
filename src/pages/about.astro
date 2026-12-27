@@ -1,28 +1,88 @@
 ---
 import Base from "../layouts/Base.astro";
-import { MetalButton } from "../components/ui.jsx";
+import PhotoFrame from "../components/PhotoFrame.astro";
+import { MetalButton, HMark } from "../components/ui.jsx";
+import { photo } from "../lib/photos.js";
+
+// TODO(brad): swap for your personal LinkedIn profile.
+const LINKEDIN = "https://www.linkedin.com/company/holland-design-group/";
+const DRIBBBLE = "https://dribbble.com/bradholland";
+
+const LIFE = [
+  { name: "life-1", alt: "Brad Holland away from the desk" },
+  { name: "life-2", alt: "Brad Holland outdoors in Oregon" },
+  { name: "life-3", alt: "Brad Holland with friends and family" },
+];
+// The row stays off the live site until there is a photo; `npm run dev` shows the empty spots.
+const ready = await Promise.all(LIFE.map((l) => photo(l.name)));
+const life = import.meta.env.DEV ? LIFE : LIFE.filter((_, i) => ready[i]);
+const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-gray-900 transition-colors duration-300 hover:border-[#F26522]";
 ---
 
 <Base
-  title="About | Holland Design Group"
-  description="Strategy-led ecommerce and SaaS design with senior-level execution. One studio, from research through dev-ready handoff."
+  title="About Brad Holland | Holland Design Group"
+  description="Holland Design Group is Brad Holland, a senior ecommerce and SaaS designer in Corvallis, Oregon. The person you meet is the person who does the work."
 >
   <section class="bg-white pt-28 sm:pt-32 lg:pt-40 pb-16 sm:pb-20 lg:pb-28">
     <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
       <div class="flex items-center gap-3 mb-6 sm:mb-8">
-        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">The studio</span>
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">About</span>
       </div>
-      <h2 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">Strategy-led design for brands that compete on craft.</h2>
-      <p class="text-gray-600 max-w-2xl mb-12 sm:mb-16" style="font-size:17px;line-height:1.65">
-        HDG pairs ecommerce strategy with senior-level execution. One studio, from research and
-        positioning through design systems and dev-ready handoff, without agency overhead.
+      <h1 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(2.25rem,7vw,5.2rem);line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">A design group of one.</h1>
+      <p class="text-gray-600 max-w-2xl" style="font-size:17px;line-height:1.65">
+        Yes, it's called a group. It's really just me. The person you meet on the first call is the
+        same person who designs your site, answers your questions and hands off the files.
       </p>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 lg:gap-10 mb-12 sm:mb-16">
-        <div class="clay-frame" style="aspect-ratio:438/346"><div class="inner" style="background:linear-gradient(135deg,#1c2230,#2e4a5e)"></div></div>
-        <div class="clay-frame" style="aspect-ratio:3/2"><div class="inner" style="background:linear-gradient(135deg,#16161a,#2c2c36)"></div></div>
+      <!-- Founder -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mt-14 sm:mt-20 lg:mt-28">
+        <div class="relative lg:col-span-5">
+          <PhotoFrame name="portrait" alt="Brad Holland, founder of Holland Design Group" ratio="1/1" sizes="(min-width:1024px) 42vw, 92vw">
+            <div class="w-full h-full flex items-center justify-center"><HMark size={150} trace={true} /></div>
+          </PhotoFrame>
+          <span class="corner corner-bl" aria-hidden="true"></span>
+        </div>
+        <div class="lg:col-span-7">
+          <h2 class="font-medium text-gray-900" style="font-size:clamp(2rem,5vw,3.6rem);line-height:1.08;letter-spacing:-0.03em">Brad Holland</h2>
+          <p class="font-mono uppercase tracking-widest text-gray-500 mt-3 pb-8 mb-8 border-b" style="font-size:11px;border-color:rgba(20,20,26,0.14)">Founder &amp; Designer</p>
+          <div class="flex flex-col gap-5 text-gray-600 max-w-xl" style="font-size:17px;line-height:1.65">
+            <p>
+              I started Holland Design Group in 2015. From 2019 to 2025 I was also Design Director at
+              Roswell NYC, designing Shopify stores for brands like The Sak and Hat Heaven.
+            </p>
+            <p>
+              I've also designed a homepage concept and a new global navigation for Xero. Ecommerce and
+              SaaS are where I spend most of my time, and I start every project on the phone screen.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 mt-8" style="font-size:14px">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class={social} style="border-color:rgba(20,20,26,0.18)">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+              LinkedIn
+            </a>
+            <a href={DRIBBBLE} target="_blank" rel="noopener noreferrer" class={social} style="border-color:rgba(20,20,26,0.18)">Dribbble</a>
+          </div>
+        </div>
       </div>
 
+      {life.length > 0 && (
+        <div class="mt-16 sm:mt-20 lg:mt-28">
+          <h2 class="font-medium text-gray-900 mb-8 sm:mb-10" style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">Away from the desk</h2>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-8">
+            {life.map((l) => (
+              <PhotoFrame name={l.name} alt={l.alt} ratio="4/5" sizes="(min-width:640px) 31vw, 92vw">
+                <p class="w-full h-full flex items-center justify-center font-mono uppercase tracking-widest text-white" style="font-size:11px">Photo: {l.name}</p>
+              </PhotoFrame>
+            ))}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20 lg:py-24" style="background:#EBEBE8">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content flex flex-col lg:flex-row lg:items-end justify-between gap-8">
+      <h2 class="font-medium text-gray-900 max-w-2xl" style="font-size:clamp(1.75rem,5vw,3.6rem);line-height:1.08;letter-spacing:-0.03em">Working on a store or a SaaS site? Let's talk.</h2>
       <MetalButton client:visible>Book a strategy call</MetalButton>
     </div>
   </section>

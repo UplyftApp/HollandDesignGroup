@@ -1,0 +1,24 @@
+---
+/* The tools we use: a short strip on the home page. */
+const TOOLS = [
+  { name: "Figma", icon: "/logos/figma.svg", text: "Every screen, component and spec lives in one shared file. You can comment as we go, and your developers get exactly what they need at handoff." },
+  { name: "Shopify", icon: "/logos/shopify.svg", text: "We design around how Shopify themes really work, so the store you sign off on is the store your team can build and run." },
+];
+---
+
+<section id="tools" class="pt-16 sm:pt-20 lg:pt-24 pb-4 bg-white">
+  <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10 border-b pb-14 sm:pb-16 lg:pb-20" style="border-color:rgba(20,20,26,0.1)">
+      <h2 class="font-medium text-gray-900" style="font-size:clamp(1.5rem,3vw,2.2rem);line-height:1.15;letter-spacing:-0.02em">The tools we use</h2>
+      {TOOLS.map((t) => (
+        <div class="flex items-start gap-5">
+          <img src={t.icon} alt="" width="32" height="32" class="flex-shrink-0 w-8 h-8" />
+          <div>
+            <h3 class="font-semibold text-gray-900 mb-2" style="font-size:16px">{t.name}</h3>
+            <p class="text-gray-600" style="font-size:14px;line-height:1.65">{t.text}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
