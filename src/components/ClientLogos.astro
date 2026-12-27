@@ -9,14 +9,20 @@ const LOGOS = [
   { name: "The Sak", file: "thesak", w: 315 },
   { name: "Supergoop!", file: "supergoop", w: 209 },
   { name: "BaubleBar", file: "baublebar", w: 560, h: 60 },
+  { name: "Juliska", file: "juliska", w: 150, h: 53 },
   { name: "Revo", file: "revo", w: 309 },
   { name: "Misook", file: "misook", w: 525 },
+  { name: "Adina Reyter", file: "adinareyter", w: 456, h: 72 },
   { name: "Bachan's", file: "bachans", w: 560, h: 83 },
+  { name: "TB12", file: "tb12", w: 152 },
   { name: "DITA", file: "dita", w: 468 },
   { name: "IQBAR", file: "iqbar", w: 273 },
+  { name: "Hat Heaven", file: "hatheaven", w: 80 },
   { name: "Ming Wang", file: "mingwang", w: 560, h: 72 },
   { name: "Boyne Country Sports", file: "boyne", w: 153 },
+  { name: "Jennie Kwon Designs", file: "jenniekwon", w: 194, h: 83 },
   { name: "Akola", file: "akola", w: 441 },
+  { name: "MDNA SKIN", file: "mdnaskin", w: 218 },
   { name: "Hallelujah Diet", file: "hallelujah", w: 473 },
 ].map((l) => {
   const ratio = l.w / (l.h ?? 96);
@@ -55,7 +61,7 @@ const LOGOS = [
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 55s linear infinite;
+    animation: marquee 80s linear infinite;
   }
   .marquee:hover .marquee-track {
     animation-play-state: paused;
