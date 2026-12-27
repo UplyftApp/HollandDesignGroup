@@ -116,6 +116,31 @@ export function NeonButton({ children, href = "#work" }) {
   );
 }
 
+/* Phones only: a booking button pinned to the bottom of the screen once the
+   page's hero (marked data-hero) has scrolled out of view. */
+export function StickyBook({ children = "Start a project" }) {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    const hero = document.querySelector("[data-hero]");
+    if (!hero) return;
+    const io = new IntersectionObserver(([entry]) => setShow(!entry.isIntersecting));
+    io.observe(hero);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <div data-sticky-book className="md:hidden fixed inset-x-0 bottom-0 z-20 px-5"
+      style={{ paddingBottom: "max(16px, env(safe-area-inset-bottom))",
+        pointerEvents: "none",
+        visibility: show ? "visible" : "hidden",
+        transform: show ? "none" : "translateY(100%)",
+        transition: `transform 0.4s ${EASE}, visibility 0.4s` }}>
+      <div className="rounded-full" style={{ pointerEvents: "auto", boxShadow: "0 0 0 1px rgba(255,255,255,0.14), 0 14px 32px -10px rgba(20,20,26,0.55)" }}>
+        <MetalButton>{children}</MetalButton>
+      </div>
+    </div>
+  );
+}
+
 /* Site nav links — real page routes (the pages themselves come in a later step). */
 const NAV_LINKS = [
   { label: "Work", href: "/work" },

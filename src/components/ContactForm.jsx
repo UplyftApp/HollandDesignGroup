@@ -61,7 +61,8 @@ export default function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="rounded-2xl bg-white p-8" style={{ border: "1px solid rgba(20,20,26,0.08)", boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 24px 48px -28px rgba(20,20,26,0.28)" }}>
+      <div className="relative rounded-2xl bg-white p-8" style={{ border: "1px solid rgba(20,20,26,0.08)", boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 24px 48px -28px rgba(20,20,26,0.28)" }}>
+        <span className="corner corner-br" aria-hidden="true" />
         <span className="flex items-center justify-center w-12 h-12 rounded-full mb-5" style={{ background: "rgba(242,101,34,0.12)" }}>
           <Check size={22} style={{ color: ORANGE }} />
         </span>
@@ -77,9 +78,10 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl bg-white p-6 sm:p-8"
+      className="relative rounded-2xl bg-white p-6 sm:p-8"
       style={{ border: "1px solid rgba(20,20,26,0.08)", boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 24px 48px -28px rgba(20,20,26,0.28)" }}
     >
+      <span className="corner corner-br" aria-hidden="true" />
       <h3 className="font-medium text-gray-900 mb-1" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>Talk to the team</h3>
       <p className="text-gray-500 mb-6" style={{ fontSize: 13, lineHeight: 1.6 }}>Tell us a little about your project and we'll be in touch.</p>
 

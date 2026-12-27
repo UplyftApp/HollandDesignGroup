@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import MercuryHero from "../components/MercuryHero.jsx";
 import HeroCopy from "../components/HeroCopy.astro";
-import { MetalButton, NeonButton, EngagementTiers } from "../components/ui.jsx";
+import { MetalButton, NeonButton, EngagementTiers, StickyBook } from "../components/ui.jsx";
 import WorkCard from "../components/WorkCard.astro";
 import Community from "../components/Community.astro";
 import { getContent } from "../lib/content.js";
@@ -14,7 +14,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
 
 <Base>
   <!-- ================= HERO ================= -->
-  <header class="relative flex flex-col" style="min-height:100vh">
+  <header data-hero class="relative flex flex-col" style="min-height:100vh">
     <div class="absolute inset-0" style="background:radial-gradient(60% 50% at 50% 55%,rgba(22,22,26,0.05),transparent),linear-gradient(to top,#F2F2F0 10%,#E3E4E8)">
       <MercuryHero client:load />
     </div>
@@ -73,8 +73,8 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-16 sm:mb-20">
         {services.map((s) => (
-          <div class="group relative overflow-hidden rounded-2xl bg-white p-6 transition-shadow duration-500" style="border:1px solid rgba(20,20,26,0.07);box-shadow:0 1px 2px rgba(20,20,26,0.05)">
-            <span class="pointer-events-none absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-700" style="background:linear-gradient(105deg,transparent 38%,rgba(242,101,34,0.18) 48%,rgba(87,215,255,0.16) 52%,transparent 62%);transition-timing-function:cubic-bezier(0.25,0.1,0.25,1)"></span>
+          <div class="group relative rounded-2xl bg-white p-6" style="border:1px solid rgba(20,20,26,0.07);box-shadow:0 1px 2px rgba(20,20,26,0.05)">
+            <span class="corner corner-bl corner-hover" aria-hidden="true"></span>
             <p class="font-mono uppercase tracking-widest text-gray-500 mb-5" style="font-size:10px">{s.meta}</p>
             <h3 class="font-semibold mb-2" style="font-size:16px">{s.title}</h3>
             <p class="text-gray-600" style="font-size:13px;line-height:1.6">{s.desc}</p>
@@ -125,4 +125,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
       </div>
     </div>
   </section>
+
+  <!-- Phones only: slides up once the hero has scrolled away -->
+  <StickyBook client:idle />
 </Base>
