@@ -4,12 +4,12 @@
   the slot's children, or a plain gradient.
 */
 import { photo } from "../lib/photos.js";
-const { name, alt, ratio = "3/2", sizes = "(min-width:1024px) 33vw, 92vw", tone = "#16161a,#2c2c36" } = Astro.props;
+const { name, alt, ratio = "3/2", sizes = "(min-width:1024px) 33vw, 92vw", tone = "#16161a,#2c2c36", focus = "50% 50%" } = Astro.props;
 const pic = await photo(name);
 ---
 
 <div class="clay-frame" style={`aspect-ratio:${ratio}`}>
   <div class="inner" style={`background:linear-gradient(135deg,${tone})`}>
-    {pic ? <img src={pic.src} srcset={pic.srcset} sizes={sizes} alt={alt} loading="lazy" class="w-full h-full object-cover" /> : <slot />}
+    {pic ? <img src={pic.src} srcset={pic.srcset} sizes={sizes} alt={alt} loading="lazy" class="w-full h-full object-cover" style={`object-position:${focus}`} /> : <slot />}
   </div>
 </div>

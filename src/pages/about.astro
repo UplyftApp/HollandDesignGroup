@@ -13,13 +13,15 @@ const DRIBBBLE = "https://dribbble.com/bradholland";
 const { award } = await getCaseStudy("supergoop");
 
 const LIFE = [
-  { name: "life-1", alt: "Brad Holland away from the desk" },
-  { name: "life-2", alt: "Brad Holland outdoors in Oregon" },
-  { name: "life-3", alt: "Brad Holland with friends and family" },
+  { name: "life-1", alt: "Brad Holland in the car, with a big fluffy dog leaning on one shoulder", focus: "50% 100%" },
+  { name: "life-2", alt: "Brad Holland lining up a putt on a golf green", focus: "50% 4%" },
+  { name: "life-3", alt: "Brad Holland in sunglasses beside a clear river in the woods", focus: "50% 55%" },
 ];
 // The row stays off the live site until there is a photo; `npm run dev` shows the empty spots.
 const ready = await Promise.all(LIFE.map((l) => photo(l.name)));
 const life = import.meta.env.DEV ? LIFE : LIFE.filter((_, i) => ready[i]);
+// Four photos sit two by two on phones; with three, the first one runs full width.
+const four = life.length === 4;
 const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-gray-900 transition-colors duration-300 hover:border-[#F26522]";
 ---
 
@@ -41,7 +43,7 @@ const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5
       <!-- Founder -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-center mt-14 sm:mt-20 lg:mt-28">
         <div class="relative lg:col-span-5">
-          <PhotoFrame name="portrait" alt="Brad Holland, founder of Holland Design Group" ratio="1/1" sizes="(min-width:1024px) 42vw, 92vw">
+          <PhotoFrame name="portrait" alt="Brad Holland, founder of Holland Design Group" ratio="1/1" focus="50% 20%" sizes="(min-width:1024px) 42vw, 92vw">
             <div class="w-full h-full flex items-center justify-center"><HMark size={150} trace={true} /></div>
           </PhotoFrame>
           <span class="corner corner-bl" aria-hidden="true"></span>
@@ -72,15 +74,15 @@ const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5
       <Award award={award} class="mt-16 sm:mt-20 lg:mt-28" />
 
       {life.length > 0 && (
-        <div class="mt-16 sm:mt-20 lg:mt-28">
-          <h2 class="font-medium text-gray-900 mb-8 sm:mb-10" style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">Away from the desk</h2>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 lg:gap-8">
-            {life.map((l) => (
-              <PhotoFrame name={l.name} alt={l.alt} ratio="4/5" sizes="(min-width:640px) 31vw, 92vw">
-                <p class="w-full h-full flex items-center justify-center font-mono uppercase tracking-widest text-white" style="font-size:11px">Photo: {l.name}</p>
-              </PhotoFrame>
-            ))}
-          </div>
+        <div class:list={["grid grid-cols-2 gap-4 sm:gap-5 lg:gap-6 mt-16 sm:mt-20 lg:mt-28", four ? "lg:grid-cols-4" : "sm:grid-cols-3"]}>
+          <h2 class="font-medium text-gray-900 col-span-full mb-4 sm:mb-6" style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">Away from the desk</h2>
+          {life.map((l, i) => (
+            <div class={i === 0 && !four ? "col-span-2 sm:col-span-1" : ""}>
+            <PhotoFrame name={l.name} alt={l.alt} ratio="4/5" focus={l.focus} sizes={four ? "(min-width:1024px) 23vw, 45vw" : i === 0 ? "(min-width:640px) 31vw, 92vw" : "(min-width:640px) 31vw, 45vw"}>
+              <p class="w-full h-full flex items-center justify-center font-mono uppercase tracking-widest text-white" style="font-size:11px">Photo: {l.name}</p>
+            </PhotoFrame>
+            </div>
+          ))}
         </div>
       )}
     </div>
