@@ -1,53 +1,75 @@
 ---
 /*
-  Scrolling brand strip under the hero: brands Brad has designed for, including
-  at Roswell NYC. Files are flat ink silhouettes in public/logos, 96px tall
-  (w = pixel width). To add one: drop in the file and add a line here.
+  Scrolling brand strip under the hero: brands Brad has worked on, including at
+  Roswell NYC. Two rows, moving in opposite directions. Files are flat ink
+  silhouettes in public/logos (w and h = pixel size). To add one: drop in the
+  file and add a line to either row.
 */
-const LOGOS = [
-  { name: "Xero", file: "xero", w: 353 },
-  { name: "The Sak", file: "thesak", w: 315 },
-  { name: "Supergoop!", file: "supergoop", w: 209 },
-  { name: "BaubleBar", file: "baublebar", w: 560, h: 60 },
-  { name: "Juliska", file: "juliska", w: 150, h: 53 },
-  { name: "Revo", file: "revo", w: 309 },
-  { name: "Misook", file: "misook", w: 525 },
-  { name: "Adina Reyter", file: "adinareyter", w: 456, h: 72 },
-  { name: "Bachan's", file: "bachans", w: 560, h: 83 },
-  { name: "TB12", file: "tb12", w: 152 },
-  { name: "DITA", file: "dita", w: 468 },
-  { name: "IQBAR", file: "iqbar", w: 273 },
-  { name: "Hat Heaven", file: "hatheaven", w: 80 },
-  { name: "Ming Wang", file: "mingwang", w: 560, h: 72 },
-  { name: "Boyne Country Sports", file: "boyne", w: 153 },
-  { name: "Jennie Kwon Designs", file: "jenniekwon", w: 194, h: 83 },
-  { name: "Akola", file: "akola", w: 441 },
-  { name: "MDNA SKIN", file: "mdnaskin", w: 218 },
-  { name: "Hallelujah Diet", file: "hallelujah", w: 473 },
-].map((l) => {
-  const ratio = l.w / (l.h ?? 96);
+const ROWS = [
+  [
+    { name: "Xero", file: "xero", w: 210, h: 57 },
+    { name: "Supergoop!", file: "supergoop", w: 161, h: 74 },
+    { name: "Diane von Furstenberg", file: "dvf", w: 231, h: 52 },
+    { name: "The Sak", file: "thesak", w: 197, h: 60 },
+    { name: "Calm", file: "calm", w: 173, h: 69 },
+    { name: "BaubleBar", file: "baublebar", w: 336, h: 36 },
+    { name: "TB12", file: "tb12", w: 138, h: 87 },
+    { name: "Pura Vida", file: "puravida", w: 240, h: 44 },
+    { name: "Misook", file: "misook", w: 257, h: 47 },
+    { name: "Zesty Paws", file: "zestypaws", w: 178, h: 52 },
+    { name: "DITA", file: "dita", w: 244, h: 50 },
+    { name: "Hat Heaven", file: "hatheaven", w: 80, h: 96 },
+    { name: "Medik8", file: "medik8", w: 229, h: 52 },
+    { name: "Bachan's", file: "bachans", w: 283, h: 42 },
+    { name: "Jennie Kwon Designs", file: "jenniekwon", w: 168, h: 72 },
+    { name: "Capucine De Wulf", file: "capucine", w: 240, h: 26 },
+    { name: "Sendero Provisions Co.", file: "sendero", w: 207, h: 57 },
+    { name: "Akola", file: "akola", w: 234, h: 51 },
+  ],
+  [
+    { name: "amika", file: "amika", w: 245, h: 48 },
+    { name: "Juliska", file: "juliska", w: 150, h: 53 },
+    { name: "Revo", file: "revo", w: 196, h: 61 },
+    { name: "Gravity Blankets", file: "gravity", w: 263, h: 46 },
+    { name: "Adina Reyter", file: "adinareyter", w: 279, h: 44 },
+    { name: "IQBAR", file: "iqbar", w: 185, h: 65 },
+    { name: "Miss Jessie's", file: "missjessies", w: 189, h: 64 },
+    { name: "Ming Wang", file: "mingwang", w: 303, h: 39 },
+    { name: "Ethique", file: "ethique", w: 138, h: 77 },
+    { name: "MDNA SKIN", file: "mdnaskin", w: 166, h: 73 },
+    { name: "Tradehome Shoes", file: "tradehome", w: 240, h: 16 },
+    { name: "David's Cookies", file: "davids", w: 177, h: 68 },
+    { name: "Boyne Country Sports", file: "boyne", w: 139, h: 87 },
+    { name: "Carve Designs", file: "carve", w: 214, h: 57 },
+    { name: "Gen See", file: "gensee", w: 166, h: 26 },
+    { name: "J.L. Hufford", file: "jlhufford", w: 230, h: 53 },
+    { name: "Hallelujah Diet", file: "hallelujah", w: 244, h: 49 },
+  ],
+].map((row) => row.map((l) => {
   // Give every logo about the same area, so wide ones don't look bigger.
-  const height = Math.sqrt(3000 / ratio);
-  return { ...l, h: l.h ?? 96, style: `--h:${height.toFixed(1)}px;--w:${(height * ratio).toFixed(1)}px` };
-});
+  const height = Math.sqrt((3000 * l.h) / l.w);
+  return { ...l, style: `--h:${height.toFixed(1)}px;--w:${((height * l.w) / l.h).toFixed(1)}px` };
+}));
 ---
 
-<section class="bg-white border-t" style="border-color:rgba(20,20,26,0.06)" aria-label="Brands our founder has designed for">
+<section class="bg-white border-t" style="border-color:rgba(20,20,26,0.06)" aria-label="Brands our founder has worked on">
   <div class="mx-auto px-5 sm:px-8 lg:px-12 py-10 sm:py-14 max-w-content">
-    <p class="font-mono uppercase tracking-widest text-gray-700 mb-2 text-center" style="font-size:11px">Brands our founder has designed for</p>
+    <p class="font-mono uppercase tracking-widest text-gray-700 mb-2 text-center" style="font-size:11px">Brands our founder has worked on</p>
     <p class="text-gray-500 mb-8 sm:mb-10 text-center" style="font-size:13px">Including work as Design Director at Roswell NYC</p>
 
-    <div class="marquee">
-      <div class="marquee-track">
-        {[false, true].map((copy) => (
-          <div class="marquee-group" aria-hidden={copy ? "true" : undefined}>
-            {LOGOS.map((l) => (
-              <img class="logo-item" src={`/logos/${l.file}.webp`} alt={copy ? "" : l.name} width={l.w} height={l.h} style={l.style} decoding="async" />
-            ))}
-          </div>
-        ))}
+    {ROWS.map((row) => (
+      <div class="marquee">
+        <div class="marquee-track">
+          {[false, true].map((copy) => (
+            <div class="marquee-group" aria-hidden={copy ? "true" : undefined}>
+              {row.map((l) => (
+                <img class="logo-item" src={`/logos/${l.file}.webp`} alt={copy ? "" : l.name} width={l.w} height={l.h} style={l.style} loading="lazy" decoding="async" />
+              ))}
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    ))}
   </div>
 </section>
 
@@ -61,7 +83,13 @@ const LOGOS = [
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 80s linear infinite;
+    animation: marquee 90s linear infinite;
+  }
+  .marquee + .marquee {
+    margin-top: 1.75rem;
+  }
+  .marquee + .marquee .marquee-track {
+    animation-direction: reverse;
   }
   .marquee:hover .marquee-track {
     animation-play-state: paused;
