@@ -22,7 +22,7 @@ const ready = await Promise.all(LIFE.map((l) => photo(l.name)));
 const life = import.meta.env.DEV ? LIFE : LIFE.filter((_, i) => ready[i]);
 // Four photos sit two by two on phones; with three, the first one runs full width.
 const four = life.length === 4;
-const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5 text-gray-900 transition-colors duration-300 hover:border-[#F26522]";
+const social = "inline-flex items-center gap-2.5 rounded-full border border-[rgba(20,20,26,0.18)] px-5 py-2.5 text-gray-900 transition-[border-color,box-shadow] duration-300 hover:border-brand-orange hover:shadow-[0_6px_24px_-8px_rgba(242,101,34,0.4)]";
 ---
 
 <Base
@@ -62,11 +62,11 @@ const social = "inline-flex items-center gap-2.5 rounded-full border px-5 py-2.5
             </p>
           </div>
           <div class="flex flex-wrap gap-3 mt-8" style="font-size:14px">
-            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class={social} style="border-color:rgba(20,20,26,0.18)">
+            <a href={LINKEDIN} target="_blank" rel="noopener noreferrer" class={social}>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg>
               LinkedIn
             </a>
-            <a href={DRIBBBLE} target="_blank" rel="noopener noreferrer" class={social} style="border-color:rgba(20,20,26,0.18)">Dribbble</a>
+            <a href={DRIBBBLE} target="_blank" rel="noopener noreferrer" class={social}>Dribbble</a>
           </div>
         </div>
       </div>
