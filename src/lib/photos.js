@@ -1,6 +1,6 @@
 // Photos live in src/assets/photos. Drop in a file with one of the names below
 // (.jpg, .jpeg, .png or .webp) and it appears on the site at the next build.
-//   studio-1                 Home: Brad at the desk
+//   studio-1                 not used right now: Brad at the desk
 //   portrait                 About: Brad
 //   life-1, life-2, life-3   About: away from the desk
 import { getImage } from "astro:assets";

@@ -1,0 +1,125 @@
+---
+/*
+  Home showcase: one desktop screen with three phones around it. Screens are
+  cut from the project images in src/assets/work and live in
+  src/assets/showcase. They never show larger than their own pixel size.
+  Each one links to its project. Made for a black section.
+*/
+import { Image } from "astro:assets";
+import xero from "../assets/showcase/xero.png";
+import supergoop from "../assets/showcase/supergoop.png";
+import revo from "../assets/showcase/revo.png";
+import hatHeaven from "../assets/showcase/hat-heaven.png";
+
+const phones = [
+  { slot: "a", name: "Supergoop!", slug: "supergoop", img: supergoop, alt: "Supergoop! product page on a phone" },
+  { slot: "b", name: "Revo", slug: "revo", img: revo, alt: "Revo best sellers page on a phone" },
+  { slot: "c", name: "Hat Heaven", slug: "hat-heaven", img: hatHeaven, alt: "Hat Heaven home page on a phone" },
+];
+---
+
+<div class="stage relative rounded-2xl">
+  <span class="corner corner-bl" aria-hidden="true"></span>
+
+  <a href="/work/xero" class="device desktop">
+    <span class="lift">
+      <span class="window">
+        <span class="bar" aria-hidden="true"><i></i><i></i><i></i></span>
+        <Image src={xero} alt="Xero home page on a desktop" widths={[400, 800, 1217]} sizes="(min-width:1440px) 850px, (min-width:640px) 62vw, 84vw" quality={82} class="block w-full h-auto" />
+      </span>
+      <span class="name">Xero</span>
+    </span>
+  </a>
+
+  {phones.map((p) => (
+    <a href={`/work/${p.slug}`} class={`device phone phone-${p.slot}`}>
+      <span class="lift">
+        <span class="case"><Image src={p.img} alt={p.alt} widths={[240, p.img.width]} sizes="(min-width:1440px) 250px, (min-width:640px) 18vw, 42vw" quality={85} class="screen" /></span>
+        <span class="name">{p.name}</span>
+      </span>
+    </a>
+  ))}
+</div>
+
+<style>
+  /* Phones: desktop screen on top, three phones fanned below it. */
+  .stage { aspect-ratio: 350 / 560; border: 1px solid rgba(255, 255, 255, 0.14); }
+  .device { position: absolute; display: block; border-radius: 1rem; }
+  .device:hover, .device:focus-visible { z-index: 5; }
+  .desktop { left: 5%; top: 4%; width: 90%; }
+  .phone-a { left: 4%; top: 46%; width: 32%; z-index: 1; }
+  .phone-b { left: 29%; top: 34%; width: 42%; z-index: 2; }
+  .phone-c { left: 64%; top: 46%; width: 32%; z-index: 1; }
+
+  .lift { position: relative; display: block; transition: transform 0.4s cubic-bezier(0.25, 0.1, 0.25, 1); }
+  .device:hover .lift, .device:focus-visible .lift { transform: translateY(-8px); }
+
+  .window {
+    display: block;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background: #fff;
+    border: 1px solid rgba(20, 20, 26, 0.1);
+    box-shadow: 0 32px 64px -32px rgba(20, 20, 26, 0.35);
+  }
+  .bar { display: flex; align-items: center; gap: 5px; height: 18px; padding: 0 9px; border-bottom: 1px solid rgba(20, 20, 26, 0.07); }
+  .bar i { width: 6px; height: 6px; border-radius: 50%; background: rgba(20, 20, 26, 0.16); }
+
+  .case {
+    display: block;
+    container-type: inline-size;
+    border-radius: 17% / 8%;
+    padding: 3%;
+    background: #16161a;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.36), 0 28px 48px -20px rgba(0, 0, 0, 0.7);
+  }
+  .screen { display: block; width: 100%; aspect-ratio: 333 / 722; object-fit: cover; border-radius: 15% / 7%; }
+
+  .name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: calc(100% + 10px);
+    text-align: center;
+    white-space: nowrap;
+    font-size: 14px;
+    line-height: 1.2;
+    font-weight: 500;
+    color: #fff;
+  }
+  .desktop .name { display: none; }
+  /* On phones the middle screen overlaps the outer two, so nudge their names clear of it. */
+  .phone-a .name { left: -8%; right: 24%; }
+  .phone-c .name { left: 24%; right: -8%; }
+
+  @media (min-width: 640px) {
+    .stage { aspect-ratio: 1344 / 820; }
+    .phone-a .name, .phone-c .name { left: 0; right: 0; }
+    .desktop { left: 16%; top: 8%; width: 62%; }
+    .phone-a { left: 2.5%; top: 27%; width: 16.5%; }
+    .phone-b { left: 64%; top: 19%; width: 18.5%; z-index: 2; }
+    .phone-c { left: 83.5%; top: 12%; width: 14%; }
+    .bar { height: 28px; gap: 7px; padding: 0 14px; }
+    .bar i { width: 9px; height: 9px; }
+    .desktop .name { display: block; }
+  }
+
+  @media (min-width: 1024px) { .stage { aspect-ratio: 1344 / 760; } }
+
+  /* The screens drift at different speeds as you scroll, where supported.
+     No parent may use overflow: hidden (use clip), or view() stops tracking the page. */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .device { animation: drift linear both; animation-timeline: view(); }
+      .desktop { --d: min(-0.8vw, -6px); }
+      .phone-a { --d: max(1.6vw, 12px); }
+      .phone-b { --d: max(2.6vw, 20px); }
+      .phone-c { --d: min(-1.6vw, -12px); }
+    }
+  }
+  @keyframes drift {
+    from { translate: 0 var(--d); }
+    to { translate: 0 calc(var(--d) * -1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .lift { transition: none; } }
+</style>

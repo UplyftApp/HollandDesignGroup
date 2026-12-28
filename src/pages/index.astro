@@ -6,7 +6,7 @@ import { MetalButton, NeonButton, EngagementTiers, StickyBook } from "../compone
 import WorkCard from "../components/WorkCard.astro";
 import Community from "../components/Community.astro";
 import ClientLogos from "../components/ClientLogos.astro";
-import PhotoFrame from "../components/PhotoFrame.astro";
+import Showcase from "../components/Showcase.astro";
 import BrandIcon from "../components/BrandIcon.astro";
 import Tools from "../components/Tools.astro";
 import { getContent } from "../lib/content.js";
@@ -47,32 +47,36 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
   <!-- ================= CLIENT LOGOS ================= -->
   <ClientLogos />
 
-  <!-- ================= STUDIO ================= -->
-  <section id="studio" class="bg-white overflow-hidden pt-16 sm:pt-20 lg:pt-32 pb-12 sm:pb-16 lg:pb-24">
+  <!-- ================= SHOWCASE ================= -->
+  <section id="showcase" class="bg-brand-ink overflow-clip py-28 sm:py-36 lg:py-48">
     <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
       <div class="flex items-center gap-3 mb-6 sm:mb-8">
-        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gray-900 text-white font-semibold" style="font-size:11px">1</span>
-        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">The studio</span>
+        <span class="flex items-center justify-center w-7 h-7 rounded-full bg-white text-brand-ink font-semibold" style="font-size:11px">1</span>
+        <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-300" style="font-size:11px;border-color:rgba(255,255,255,0.24)">Showcase</span>
       </div>
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-        <div class="flex flex-col gap-8">
-          <h2 class="font-medium text-gray-900 " style="font-size:clamp(1.5rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-16 lg:items-end mb-10 sm:mb-14">
+        <h2 class="font-medium text-white" style="font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em">
         Mobile-first design
         <br class="hidden sm:block" /><span class="sm:hidden"> </span>
         for ecommerce and SaaS.
       </h2>
-          <p class="font-medium text-gray-900 max-w-xl" style="font-size:17px;line-height:1.65">
+        <div class="flex flex-col items-start gap-6">
+          <p class="font-medium text-gray-200 max-w-xl" style="font-size:17px;line-height:1.65">
             You get strategy, conversion rate optimization (CRO) and world-class design from one
             senior designer, from first research to dev-ready handoff, without agency overhead.
           </p>
-          <div><NeonButton client:visible href="/about">About the studio</NeonButton></div>
-        </div>
-        <div class="w-full lg:max-w-xl lg:justify-self-end">
-          <PhotoFrame name="studio-1" alt="Brad Holland at a desk in the studio, working on a laptop" ratio="3/2" focus="100% 50%" sizes="(min-width:1024px) 560px, 92vw" />
+          <NeonButton client:visible href="/work">See the work</NeonButton>
         </div>
       </div>
 
-      <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mt-14 sm:mt-16 lg:mt-24">
+      <Showcase />
+    </div>
+  </section>
+
+  <!-- ================= APPROACH ================= -->
+  <section id="approach" class="bg-white py-20 sm:py-24 lg:py-32" aria-label="How we work">
+    <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
+      <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
         {approach.map((a) => (
           <li class="border-t pt-6" style="border-color:rgba(20,20,26,0.14)">
             <BrandIcon name={a.icon} />
