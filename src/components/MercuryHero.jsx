@@ -14,6 +14,7 @@ precision highp float;
 uniform float uT;
 uniform vec2 uR;
 uniform vec2 uM;
+uniform float uL; // how far to raise the metal, as a share of the hero height
 uniform vec4 uB; // headline block in uv space: min.xy, max.xy
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1,311.7))) * 43758.5453); }
@@ -103,7 +104,7 @@ void main(){
   vec2 uv = gl_FragCoord.xy / uR;
   // pull the camera back on portrait screens so the whole form stays in frame
   float zoom = max(1.0, 1.25 * uR.y / uR.x);
-  vec2 sp = (gl_FragCoord.xy - 0.5*uR) / uR.y * zoom;
+  vec2 sp = (gl_FragCoord.xy - vec2(0.5, 0.5 + uL)*uR) / uR.y * zoom;
 
   float t = uT;
   vec3 ro = vec3(uM.x*0.25, uM.y*0.15, 3.1);
@@ -174,7 +175,10 @@ function MercuryCanvas() {
     const uT = gl.getUniformLocation(prog, "uT");
     const uR = gl.getUniformLocation(prog, "uR");
     const uM = gl.getUniformLocation(prog, "uM");
+    const uL = gl.getUniformLocation(prog, "uL");
     const uB = gl.getUniformLocation(prog, "uB");
+    // on phones the copy fills the lower half, so the metal sits above center
+    const phone = window.matchMedia("(max-width: 639px)");
 
     const invert = document.querySelector("[data-hero-invert]");
     const ictx = invert?.getContext("2d");
@@ -277,6 +281,7 @@ function MercuryCanvas() {
       gl.uniform1f(uT, t);
       gl.uniform2f(uR, canvas.width, canvas.height);
       gl.uniform2f(uM, m.x, m.y);
+      gl.uniform1f(uL, phone.matches ? 0.13 : 0);
       const c = canvas.getBoundingClientRect();
       const b = invert?.getBoundingClientRect();
       if (b) {

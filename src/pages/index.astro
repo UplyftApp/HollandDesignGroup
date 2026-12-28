@@ -23,7 +23,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
 
 <Base>
   <!-- ================= HERO ================= -->
-  <header data-hero class="relative flex flex-col" style="min-height:100vh">
+  <header data-hero class="relative flex flex-col min-h-[min(100svh,720px)] sm:min-h-[100svh]">
     <div class="absolute inset-0" style="background:radial-gradient(60% 50% at 50% 55%,rgba(22,22,26,0.05),transparent),linear-gradient(to top,#F2F2F0 10%,#E3E4E8)">
       <MercuryHero client:load />
     </div>
