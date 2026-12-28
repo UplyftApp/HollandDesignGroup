@@ -21,6 +21,7 @@ const INTERESTS = [
   "Not sure",
 ];
 
+// Field text stays at 16px: iPhones zoom the page in on anything smaller.
 const inputClass =
   "w-full rounded-xl border border-[rgba(20,20,26,0.14)] bg-white px-4 py-3 text-gray-900 outline-none transition-colors duration-200 focus:border-[#F26522] focus:ring-2 focus:ring-[rgba(242,101,34,0.15)]";
 const labelClass = "block font-mono uppercase tracking-widest text-gray-500 mb-2";
@@ -62,7 +63,7 @@ export default function ContactForm() {
   if (status === "success") {
     return (
       <div className="relative rounded-2xl bg-white p-8" style={{ border: "1px solid rgba(20,20,26,0.08)", boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 24px 48px -28px rgba(20,20,26,0.28)" }}>
-        <span className="corner corner-br" aria-hidden="true" />
+        <span className="corner corner-bl" aria-hidden="true" />
         <span className="flex items-center justify-center w-12 h-12 rounded-full mb-5" style={{ background: "rgba(242,101,34,0.12)" }}>
           <Check size={22} style={{ color: ORANGE }} />
         </span>
@@ -81,18 +82,18 @@ export default function ContactForm() {
       className="relative rounded-2xl bg-white p-6 sm:p-8"
       style={{ border: "1px solid rgba(20,20,26,0.08)", boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 24px 48px -28px rgba(20,20,26,0.28)" }}
     >
-      <span className="corner corner-br" aria-hidden="true" />
+      <span className="corner corner-bl" aria-hidden="true" />
       <h3 className="font-medium text-gray-900 mb-1" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>Talk to the team</h3>
       <p className="text-gray-500 mb-6" style={{ fontSize: 13, lineHeight: 1.6 }}>Tell us a little about your project and we'll be in touch.</p>
 
       <div className="mb-5">
         <label htmlFor="cf-name" className={labelClass} style={{ fontSize: 10 }}>Name</label>
-        <input id="cf-name" name="name" required autoComplete="name" className={inputClass} style={{ fontSize: 14 }} />
+        <input id="cf-name" name="name" required autoComplete="name" className={inputClass} style={{ fontSize: 16 }} />
       </div>
 
       <div className="mb-6">
         <label htmlFor="cf-email" className={labelClass} style={{ fontSize: 10 }}>Email</label>
-        <input id="cf-email" name="email" type="email" required autoComplete="email" className={inputClass} style={{ fontSize: 14 }} />
+        <input id="cf-email" name="email" type="email" required autoComplete="email" className={inputClass} style={{ fontSize: 16 }} />
       </div>
 
       <div className="mb-6">
@@ -123,7 +124,7 @@ export default function ContactForm() {
 
       <div className="mb-6">
         <label htmlFor="cf-message" className={labelClass} style={{ fontSize: 10 }}>Message</label>
-        <textarea id="cf-message" name="message" rows={4} placeholder="Type your message here" className={inputClass} style={{ fontSize: 14, resize: "vertical" }} />
+        <textarea id="cf-message" name="message" rows={4} placeholder="Type your message here" className={inputClass} style={{ fontSize: 16, resize: "vertical" }} />
       </div>
 
       <label className="flex items-start gap-3 mb-6 cursor-pointer select-none">

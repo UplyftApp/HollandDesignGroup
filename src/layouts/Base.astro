@@ -33,9 +33,22 @@ const {
 
     <ClientRouter />
   </head>
-  <body class="relative min-h-screen text-gray-900 antialiased" style="background:#F1F1EF" id="top">
+  <body class="relative flex flex-col min-h-screen text-gray-900 antialiased" style="background:#F1F1EF" id="top">
     <SiteHeader />
     <slot />
     <SiteFooter />
+    <script>
+      // Match the area below the page to the footer while the footer is showing.
+      let watcher: IntersectionObserver | undefined;
+      document.addEventListener("astro:page-load", () => {
+        watcher?.disconnect();
+        const footer = document.querySelector("body > footer");
+        if (!footer) return;
+        watcher = new IntersectionObserver(([entry]) => {
+          document.documentElement.toggleAttribute("data-at-footer", entry.isIntersecting);
+        });
+        watcher.observe(footer);
+      });
+    </script>
   </body>
 </html>

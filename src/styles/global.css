@@ -2,7 +2,12 @@
 @tailwind components;
 @tailwind utilities;
 
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; background-color: theme("colors.brand.bone"); }
+
+/* Phones can scroll past the end of the page, most of all with the keyboard
+   open. While the footer is on screen that area matches it, so no light strip
+   shows underneath. Base.astro sets the attribute. */
+html[data-at-footer] { background-color: theme("colors.brand.ink"); }
 
 a:focus-visible, button:focus-visible {
   outline: 2px solid #F26522;
@@ -36,7 +41,7 @@ a:focus-visible, button:focus-visible {
 }
 
 /* Orange corner, echoing the one on the logo. Sits on the edge of a
-   rounded-2xl card that is position: relative. */
+   rounded-2xl card that is position: relative. Always bottom left. */
 .corner {
   position: absolute;
   bottom: -1px;
@@ -47,7 +52,6 @@ a:focus-visible, button:focus-visible {
   pointer-events: none;
 }
 .corner-bl { left: -1px; border-left-width: 2px; border-bottom-left-radius: 1rem; transform-origin: 0 100%; }
-.corner-br { right: -1px; border-right-width: 2px; border-bottom-right-radius: 1rem; }
 .corner-hover {
   opacity: 0;
   transform: scale(0.6);
