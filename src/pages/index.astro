@@ -14,9 +14,9 @@ import { getContent } from "../lib/content.js";
 const { services, retainerTiers, creditTiers, creditMenu, caseStudies } = await getContent();
 // Home shows a teaser of the first published projects; full list lives at /work.
 const approach = [
-  { icon: "phone", title: "Mobile first", text: "We design the phone screen first, because that's where most people shop. Desktop builds up from there." },
-  { icon: "convert", title: "Built to convert", text: "We start with strategy: where shoppers drop off, and why. Then we design product pages, carts and checkout to raise your conversion rate." },
-  { icon: "code", title: "Software made clear", text: "For SaaS, we turn complex products into simple stories, with navigation that helps people find what they need." },
+  { icon: "phone", title: "Mobile first", text: "I design the phone screen first, because that's where most people shop. Desktop builds up from there." },
+  { icon: "convert", title: "Built to convert", text: "I start with strategy: where shoppers drop off, and why. Then I design product pages, carts and checkout to raise your conversion rate." },
+  { icon: "code", title: "Software made clear", text: "For SaaS, I turn complex products into simple stories, with navigation that helps people find what they need." },
 ];
 const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6);
 ---
@@ -74,7 +74,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
   </section>
 
   <!-- ================= APPROACH ================= -->
-  <section id="approach" class="bg-white py-20 sm:py-24 lg:py-32" aria-label="How we work">
+  <section id="approach" class="bg-white py-20 sm:py-24 lg:py-32" aria-label="How I work">
     <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
       <ul class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
         {approach.map((a) => (
@@ -95,7 +95,7 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
         <span class="flex items-center justify-center w-7 h-7 rounded-full bg-gray-900 text-white font-semibold" style="font-size:11px">2</span>
         <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Services &amp; engagement</span>
       </div>
-      <h2 class="font-medium text-gray-900 mb-10 sm:mb-14" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">What we build</h2>
+      <h2 class="font-medium text-gray-900 mb-10 sm:mb-14" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">What I design</h2>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-16 sm:mb-20">
         {services.map((s) => (
@@ -144,9 +144,9 @@ const teaserWork = caseStudies.filter((cs) => cs.published !== false).slice(0, 6
     <div class="mx-auto px-5 sm:px-8 lg:px-12 max-w-content">
       <p class="font-mono uppercase tracking-widest mb-6" style="font-size:11px;color:#F26522">Next step</p>
       <h2 class="font-medium text-white mb-10" style="font-size:clamp(2rem,6vw,4.5rem);line-height:1.05;letter-spacing:-0.03em">
-        Tell us what you're building.
+        Tell me what you're building.
         <br class="hidden sm:block" /><span class="sm:hidden"> </span>
-        We'll map the fastest route to ship it.
+        I'll map the fastest route to ship it.
       </h2>
       <div class="flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5 pb-4" style="pointer-events:auto">
         <MetalButton client:visible>Book a strategy call</MetalButton>

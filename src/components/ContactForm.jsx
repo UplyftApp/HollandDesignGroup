@@ -69,7 +69,7 @@ export default function ContactForm() {
         </span>
         <h3 className="font-medium text-gray-900 mb-2" style={{ fontSize: 22, letterSpacing: "-0.02em" }}>Thanks, message received.</h3>
         <p className="text-gray-600" style={{ fontSize: 14, lineHeight: 1.6 }}>
-          We'll get back to you within one business day. For anything urgent, email{" "}
+          I'll get back to you within one business day. For anything urgent, email{" "}
           <a href="mailto:hello@hollanddesigngroup.com" className="text-gray-900 underline">hello@hollanddesigngroup.com</a>.
         </p>
       </div>
@@ -83,8 +83,8 @@ export default function ContactForm() {
       style={{ border: "1px solid rgba(20,20,26,0.08)", boxShadow: "0 1px 2px rgba(20,20,26,0.06), 0 24px 48px -28px rgba(20,20,26,0.28)" }}
     >
       <span className="corner corner-bl" aria-hidden="true" />
-      <h3 className="font-medium text-gray-900 mb-1" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>Talk to the team</h3>
-      <p className="text-gray-500 mb-6" style={{ fontSize: 13, lineHeight: 1.6 }}>Tell us a little about your project and we'll be in touch.</p>
+      <h3 className="font-medium text-gray-900 mb-1" style={{ fontSize: 20, letterSpacing: "-0.02em" }}>Send me a note</h3>
+      <p className="text-gray-500 mb-6" style={{ fontSize: 13, lineHeight: 1.6 }}>Tell me a little about your project and I'll be in touch.</p>
 
       <div className="mb-5">
         <label htmlFor="cf-name" className={labelClass} style={{ fontSize: 10 }}>Name</label>

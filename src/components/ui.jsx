@@ -254,7 +254,7 @@ export function EngagementTiers({ retainer, credits, creditMenu }) {
               : { background: "rgba(255,255,255,0.7)", backdropFilter: "blur(10px)", border: "1px solid rgba(20,20,26,0.08)" }}>
             {t.featured && (
               <span className="absolute top-5 right-5 rounded-full px-2.5 py-1 font-mono uppercase tracking-widest"
-                style={{ fontSize: 9, background: "rgba(242,101,34,0.15)", color: ORANGE, border: "1px solid rgba(242,101,34,0.45)" }}>Most booked</span>
+                style={{ fontSize: 9, background: "rgba(242,101,34,0.15)", color: ORANGE, border: "1px solid rgba(242,101,34,0.45)" }}>Best choice</span>
             )}
             <p className="font-mono uppercase tracking-widest mb-4" style={{ fontSize: 11, opacity: 0.6 }}>{t.name}</p>
             <p className="mb-1"><span className="font-medium" style={{ fontSize: 34, letterSpacing: "-0.02em" }}>{t.price}</span><span style={{ fontSize: 13, opacity: 0.55 }}> {t.unit}</span></p>
