@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { ArrowRight, Check } from "lucide-react";
-import { ORANGE, EASE } from "../lib/brand.js";
+import { INK, ORANGE, EASE } from "../lib/brand.js";
 
 /* ============================================================
    Contact form island — "Talk to the team".
@@ -111,7 +111,7 @@ export default function ContactForm() {
                 style={{
                   fontSize: 12,
                   borderColor: active ? ORANGE : "rgba(20,20,26,0.16)",
-                  color: active ? ORANGE : "#4b5563",
+                  color: active ? INK : "#4b5563",
                   background: active ? "rgba(242,101,34,0.08)" : "#fff",
                 }}
               >
@@ -151,19 +151,11 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={!consent || status === "submitting"}
-        className="group relative inline-flex items-center gap-3 rounded-full pl-6 pr-2 py-2 text-white overflow-hidden transition-opacity disabled:opacity-45 disabled:cursor-not-allowed"
-        style={{
-          fontSize: 13,
-          fontWeight: 500,
-          background: "linear-gradient(115deg, #26262c 0%, #4b4b56 45%, #1b1b20 100%)",
-          boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.5), 0 10px 24px -12px rgba(20,20,26,0.55)",
-        }}
+        className="metal group relative cta-width inline-flex items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden whitespace-nowrap disabled:opacity-45 disabled:cursor-not-allowed"
       >
-        <span className="pointer-events-none absolute inset-0 rounded-full p-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-          style={{ background: ORANGE, WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude", boxShadow: `0 0 16px -3px ${ORANGE}` }} />
         <span>{status === "submitting" ? "Sending…" : "Submit"}</span>
-        <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
-          <ArrowRight size={14} className="text-gray-900" />
+        <span className="metal-arrow relative flex items-center justify-center w-8 h-8 rounded-full transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
+          <ArrowRight size={14} />
         </span>
       </button>
     </form>

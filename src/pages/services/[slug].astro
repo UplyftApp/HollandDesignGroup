@@ -1,0 +1,107 @@
+---
+import Base from "../../layouts/Base.astro";
+import BrandIcon from "../../components/BrandIcon.astro";
+import WorkCard from "../../components/WorkCard.astro";
+import { MetalButton, NeonButton, StickyBook } from "../../components/ui.jsx";
+import { getContent } from "../../lib/content.js";
+
+export async function getStaticPaths() {
+  const { services, caseStudies } = await getContent();
+  return services.filter((s) => s.slug && s.page).map((service) => ({
+    params: { slug: service.slug },
+    props: {
+      service,
+      work: service.page.work.map((slug) => caseStudies.find((c) => c.slug === slug)).filter(Boolean),
+      others: services.filter((s) => s.slug && s.id !== service.id),
+    },
+  }));
+}
+
+const { service, work, others } = Astro.props;
+const { page } = service;
+const wrap = "mx-auto px-5 sm:px-8 lg:px-12 max-w-content";
+const h2 = "font-size:clamp(1.75rem,4vw,3.2rem);line-height:1.12;letter-spacing:-0.02em";
+---
+
+<Base title={page.title} description={page.description}>
+  <section data-hero class="bg-white pt-28 sm:pt-32 lg:pt-40 pb-16 sm:pb-20 lg:pb-28">
+    <div class={wrap}>
+      <a href="/services" class="font-mono uppercase tracking-widest text-gray-600 hover:text-gray-900 transition-colors" style="font-size:11px">← All services</a>
+      <div class="mt-10 sm:mt-12"><BrandIcon name={service.icon} size={56} /></div>
+      <p class="font-medium text-gray-900 mt-6 mb-3" style="font-size:16px">{service.title}</p>
+      <h1 class="font-medium text-gray-900 max-w-5xl mb-6" style="font-size:clamp(2.25rem,7vw,5.2rem);line-height:1.04;letter-spacing:-0.035em;text-wrap:balance">{page.headline}</h1>
+      <p class="text-gray-600 max-w-2xl" style="font-size:18px;line-height:1.65">{page.intro}</p>
+      <div class="mt-8 sm:mt-10 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
+        <MetalButton client:visible>Book a strategy call</MetalButton>
+        <NeonButton client:visible href="/services#pricing">See pricing</NeonButton>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20 lg:py-28" style="background:#EBEBE8">
+    <div class={wrap}>
+      <h2 class="font-medium text-gray-900 mb-10 sm:mb-14" style={h2}>What's included</h2>
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        {page.includes.map((i) => (
+          <li class="border-t pt-5" style="border-color:rgba(20,20,26,0.18)">
+            <h3 class="font-semibold text-gray-900 mb-2" style="font-size:18px">{i.title}</h3>
+            <p class="text-gray-700" style="font-size:16px;line-height:1.65">{i.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-brand-ink py-16 sm:py-20 lg:py-28">
+    <div class={wrap}>
+      <h2 class="font-medium text-white mb-10 sm:mb-14" style={h2}>How it works</h2>
+      <ol class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        {page.steps.map((s, i) => (
+          <li class="border-t pt-5" style="border-color:rgba(255,255,255,0.2)">
+            <p class="font-mono text-brand-orange mb-4" style="font-size:16px;font-variant-numeric:slashed-zero">{i + 1}</p>
+            <h3 class="font-medium text-white mb-2" style="font-size:22px;letter-spacing:-0.02em">{s.title}</h3>
+            <p class="text-gray-300" style="font-size:16px;line-height:1.65">{s.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 sm:py-20 lg:py-28">
+    <div class={wrap}>
+      <h2 class="font-medium text-gray-900 mb-3" style={h2}>Related work</h2>
+      <p class="text-gray-600 mb-10 sm:mb-14" style="font-size:16px">{page.workNote || "Projects I've worked on, including at Roswell NYC."}</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-[44px] lg:gap-[52px]">
+        {work.map((cs) => <WorkCard cs={cs} />)}
+        {page.proof && (
+          <div class="lg:col-span-2 lg:max-w-2xl self-center">
+            <p class="text-gray-900" style="font-size:clamp(1.25rem,2.2vw,1.75rem);line-height:1.45;letter-spacing:-0.015em">{page.proof.text}</p>
+            <a href={page.proof.href} class="inline-block mt-5 font-medium text-gray-900 underline decoration-brand-orange decoration-2 underline-offset-4" style="font-size:16px">{page.proof.label}</a>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 sm:py-20 lg:py-28" style="background:#EBEBE8">
+    <div class={wrap}>
+      <h2 class="font-medium text-gray-900 mb-8 sm:mb-10" style={h2}>Other services</h2>
+      <ul class="border-t" style="border-color:rgba(20,20,26,0.18)">
+        {others.map((o) => (
+          <li class="border-b" style="border-color:rgba(20,20,26,0.18)">
+            <a href={`/services/${o.slug}`} class="group flex items-center justify-between gap-6 py-5 sm:py-6">
+              <span>
+                <span class="block font-medium text-gray-900" style="font-size:22px;letter-spacing:-0.02em">{o.title}</span>
+                <span class="block text-gray-700 mt-1" style="font-size:16px">{o.short}</span>
+              </span>
+              <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-10 sm:mt-14"><MetalButton client:visible>Book a strategy call</MetalButton></div>
+    </div>
+  </section>
+
+  <StickyBook client:idle>Book a strategy call</StickyBook>
+</Base>

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react";
-import { createPortal } from "react-dom";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { ArrowRight, Menu } from "lucide-react";
 import { ORANGE, EASE, CAL_URL } from "../lib/brand.js";
 import { initCal, openCal } from "../lib/cal.js";
+import MobileMenu from "./MobileMenu.jsx";
 
 /* Booking CTAs (href === CAL_URL) open the Cal.com popup overlay. The click
    handler preventDefaults and opens the popup via the Cal API, so it never
@@ -81,36 +81,27 @@ function RollText({ children }) {
   );
 }
 
+/* The main call to action. Colors live in global.css under .metal. */
 export function MetalButton({ children, href = CAL_URL }) {
   return (
     <a href={href} {...bookingProps(href)}
-      className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 text-white overflow-hidden"
-      style={{ fontSize: 13, fontWeight: 500,
-        background: "linear-gradient(115deg, #26262c 0%, #4b4b56 45%, #1b1b20 100%)",
-        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.5), 0 10px 24px -12px rgba(20,20,26,0.55)" }}>
-      <span className="pointer-events-none absolute inset-0 rounded-full p-px opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-        style={{ background: ORANGE,
-          WebkitMask: "linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)", WebkitMaskComposite: "xor", maskComposite: "exclude",
-          boxShadow: `0 0 16px -3px ${ORANGE}` }} />
+      className="metal group relative cta-width inline-flex items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden whitespace-nowrap">
       <RollText>{children}</RollText>
-      <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-white transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
-        <ArrowRight size={14} className="text-gray-900" />
+      <span className="metal-arrow relative flex items-center justify-center w-8 h-8 rounded-full transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
+        <ArrowRight size={14} />
       </span>
     </a>
   );
 }
 
+/* The quieter button beside it: white, same orange edge and arrow. */
 export function NeonButton({ children, href = "#work" }) {
   return (
     <a href={href} {...bookingProps(href)}
-      className="group relative inline-flex w-full sm:w-auto items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden border transition-[border-color,box-shadow] duration-500"
-      style={{ fontSize: 13, fontWeight: 500, color: "#16161a", borderColor: "rgba(22,22,26,0.18)",
-        background: "rgba(255,255,255,0.94)", transitionTimingFunction: EASE, boxShadow: "0 0 0 rgba(242,101,34,0)" }}
-      onMouseEnter={(e) => { e.currentTarget.style.borderColor = ORANGE; e.currentTarget.style.boxShadow = `0 6px 24px -8px ${ORANGE}66`; }}
-      onMouseLeave={(e) => { e.currentTarget.style.borderColor = "rgba(22,22,26,0.18)"; e.currentTarget.style.boxShadow = "0 0 0 rgba(242,101,34,0)"; }}>
+      className="metal-light group relative cta-width cta-second inline-flex items-center justify-between sm:justify-start gap-3 rounded-full pl-6 pr-2 py-2 overflow-hidden whitespace-nowrap">
       <RollText>{children}</RollText>
-      <span className="relative flex items-center justify-center w-8 h-8 rounded-full bg-gray-900 transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
-        <ArrowRight size={14} className="text-white" />
+      <span className="metal-arrow relative flex items-center justify-center w-8 h-8 rounded-full transition-transform duration-500 group-hover:-rotate-45" style={{ transitionTimingFunction: EASE }}>
+        <ArrowRight size={14} />
       </span>
     </a>
   );
@@ -134,7 +125,7 @@ export function StickyBook({ children = "Start a project" }) {
         visibility: show ? "visible" : "hidden",
         transform: show ? "none" : "translateY(100%)",
         transition: `transform 0.4s ${EASE}, visibility 0.4s` }}>
-      <div className="rounded-full" style={{ pointerEvents: "auto", boxShadow: "0 0 0 1px rgba(255,255,255,0.14), 0 14px 32px -10px rgba(20,20,26,0.55)" }}>
+      <div className="cta-width rounded-full" style={{ pointerEvents: "auto", boxShadow: "0 0 0 1px rgba(255,255,255,0.14), 0 14px 32px -10px rgba(20,20,26,0.55)" }}>
         <MetalButton>{children}</MetalButton>
       </div>
     </div>
@@ -155,9 +146,9 @@ function routeActive(currentPath, href) {
   return currentPath === href || currentPath.startsWith(href + "/");
 }
 
-/* Full nav with mobile sheet — one island so menu state stays self-contained.
+/* Full nav with the phone menu — one island so menu state stays self-contained.
    `currentPath` comes from Astro.url.pathname (via SiteHeader) to drive active states. */
-export function Nav({ currentPath = "/" }) {
+export function Nav({ currentPath = "/", services = [] }) {
   const [open, setOpen] = useState(false);
 
   // Fetch the booking popup's code on the visitor's first scroll, tap or key
@@ -198,34 +189,12 @@ export function Nav({ currentPath = "/" }) {
         <div className="hidden md:flex items-center pr-1">
           <MetalButton>Book a strategy call</MetalButton>
         </div>
-        <button onClick={() => setOpen(true)} className="md:hidden flex items-center gap-2 rounded-full bg-gray-900 text-white px-4 py-2.5" style={{ fontSize: 13 }} aria-label="Open menu">
+        <button onClick={() => setOpen(true)} className="md:hidden flex items-center gap-2 orange-edge rounded-full bg-gray-900 text-white px-4 py-2.5" style={{ fontSize: 13 }} aria-haspopup="dialog">
           <Menu size={15} /> Menu
         </button>
       </nav>
 
-      {open && typeof document !== "undefined" && createPortal(
-        <div className="fixed inset-0 z-[100] flex flex-col justify-end">
-          <div className="absolute inset-0 bg-black/80" onClick={() => setOpen(false)} />
-          <div className="relative bg-white rounded-2xl mx-3 mb-3 p-6" style={{ animation: "sheetUp 0.5s cubic-bezier(0.32,0.72,0,1)" }}>
-            <style>{`@keyframes sheetUp { from { transform: translateY(100%); } to { transform: translateY(0); } }`}</style>
-            <div className="flex items-center justify-end mb-8">
-              <button onClick={() => setOpen(false)} className="flex items-center justify-center w-10 h-10 rounded-full bg-gray-900 text-white" aria-label="Close menu"><X size={16} /></button>
-            </div>
-            <div className="flex flex-col gap-4 mb-8">
-              {NAV_LINKS.map((l) => {
-                const active = routeActive(currentPath, l.href);
-                return (
-                  <a key={l.href} href={l.href} onClick={() => setOpen(false)} aria-current={active ? "page" : undefined}
-                    className={`font-medium ${active ? "text-gray-900" : "text-gray-400"}`}
-                    style={{ fontSize: 28, ...(active ? { textDecoration: "underline", textUnderlineOffset: 6, textDecorationColor: ORANGE, textDecorationThickness: 2 } : {}) }}>{l.label}</a>
-                );
-              })}
-            </div>
-            <MetalButton>Book a strategy call</MetalButton>
-          </div>
-        </div>,
-        document.body
-      )}
+      <MobileMenu open={open} onClose={() => setOpen(false)} path={currentPath} services={services} />
     </>
   );
 }

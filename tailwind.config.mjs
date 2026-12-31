@@ -6,7 +6,8 @@ export default {
   theme: {
     extend: {
       colors: {
-        brand: { orange: "#F26522", cyan: "#57D7FF", ink: "#16161A", bone: "#F1F1EF" },
+        // steel is ink, lighter: the highlight on the metal button.
+        brand: { orange: "#F26522", steel: "#34343C", cyan: "#57D7FF", ink: "#16161A", bone: "#F1F1EF" },
       },
       fontFamily: {
         sans: ['"Inter Variable"', ...fontFamily.sans],

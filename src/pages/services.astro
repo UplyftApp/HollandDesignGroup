@@ -1,10 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import { EngagementTiers } from "../components/ui.jsx";
+import ServiceCard from "../components/ServiceCard.astro";
 import { getContent } from "../lib/content.js";
 
-// MVP: reuse the home page's service cards + engagement pricing on their own page.
-// TODO: expand into detailed per-service sections later.
 const { services, retainerTiers, creditTiers, creditMenu } = await getContent();
 ---
 
@@ -17,24 +16,19 @@ const { services, retainerTiers, creditTiers, creditMenu } = await getContent();
       <div class="flex items-center gap-3 mb-6 sm:mb-8">
         <span class="font-mono uppercase tracking-widest border rounded-full px-4 py-1.5 text-gray-700" style="font-size:11px;border-color:rgba(20,20,26,0.16)">Services &amp; engagement</span>
       </div>
-      <h2 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">What I design</h2>
+      <h1 class="font-medium text-gray-900 mb-5 sm:mb-6" style="font-size:clamp(1.75rem,6vw,4.2rem);line-height:1.08;letter-spacing:-0.03em">What I design</h1>
       <p class="text-gray-600 max-w-2xl mb-12 sm:mb-16" style="font-size:17px;line-height:1.65">
         Strategy, conversion rate optimization (CRO) and world-class design for Shopify stores and
         SaaS sites. Work with me on a monthly retainer or in flexible credit packs.
       </p>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-16 sm:mb-20">
-        {services.map((s) => (
-          <div class="group relative rounded-2xl bg-white p-6" style="border:1px solid rgba(20,20,26,0.07);box-shadow:0 1px 2px rgba(20,20,26,0.05)">
-            <span class="corner corner-bl corner-hover" aria-hidden="true"></span>
-            <p class="font-mono uppercase tracking-widest text-gray-500 mb-5" style="font-size:10px">{s.meta}</p>
-            <h3 class="font-semibold mb-2" style="font-size:16px">{s.title}</h3>
-            <p class="text-gray-600" style="font-size:13px;line-height:1.6">{s.desc}</p>
-          </div>
-        ))}
+        {services.map((s) => <ServiceCard service={s} />)}
       </div>
 
-      <EngagementTiers client:visible retainer={retainerTiers} credits={creditTiers} creditMenu={creditMenu} />
+      <div id="pricing" class="scroll-mt-28">
+        <EngagementTiers client:visible retainer={retainerTiers} credits={creditTiers} creditMenu={creditMenu} />
+      </div>
     </div>
   </section>
 </Base>

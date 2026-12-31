@@ -1,0 +1,12 @@
+---
+/* One service, linked to its page. Used on the home page and /services. */
+const { service: s } = Astro.props;
+---
+
+<a href={`/services/${s.slug}`} class="group relative flex flex-col rounded-2xl bg-white p-6" style="border:1px solid rgba(20,20,26,0.07);box-shadow:0 1px 2px rgba(20,20,26,0.05)">
+  <span class="corner corner-bl corner-hover" aria-hidden="true"></span>
+  <p class="font-mono uppercase tracking-widest text-gray-500 mb-5" style="font-size:10px">{s.meta}</p>
+  <h3 class="font-semibold mb-2" style="font-size:18px">{s.title}</h3>
+  <p class="text-gray-600 mb-6" style="font-size:16px;line-height:1.6">{s.desc}</p>
+  <p class="mt-auto font-medium text-gray-900" style="font-size:16px">See what's included <span aria-hidden="true">→</span></p>
+</a>

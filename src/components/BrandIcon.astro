@@ -1,27 +1,10 @@
 ---
 /*
-  Icons drawn like the logo: one ink outline on a 100 grid, softened corners,
-  4.9 stroke, and an orange corner at the bottom left. Decorative, so screen
-  readers skip them. `at` lines each one up with the text edge below it. The same icons are in Figma as Icon/brand-*.
+  Brand icon for .astro pages. Decorative, so screen readers skip it. Paths live
+  in lib/icons.js. The same icons are in Figma as Icon/brand-*.
 */
 import { INK, ORANGE } from "../lib/brand.js";
-const ICONS = {
-  phone: {
-    at: [20.55, 0],
-    ink: "M 27 8 L 73 8 Q 77 8 77 12 L 77 88 Q 77 92 73 92 L 27 92 Q 23 92 23 88 L 23 12 Q 23 8 27 8 Z M 43 21 L 57 21",
-    corner: "M 23 70 L 23 88 Q 23 92 27 92 L 45 92",
-  },
-  convert: {
-    at: [5.55, 0],
-    ink: "M 12 92 Q 8 92 8 88 L 8 70 Q 8 66 12 66 L 32 66 Q 36 66 36 62 L 36 52 Q 36 48 40 48 L 60 48 Q 64 48 64 44 L 64 34 Q 64 30 68 30 L 88 30 Q 92 30 92 34 L 92 88 Q 92 92 88 92 Z M 10 44 L 46 8 M 26 8 L 46 8 L 46 28",
-    corner: "M 8 70 L 8 88 Q 8 92 12 92 L 30 92",
-  },
-  code: {
-    at: [5.55, -6],
-    ink: "M 12 14 L 88 14 Q 92 14 92 18 L 92 82 Q 92 86 88 86 L 12 86 Q 8 86 8 82 L 8 18 Q 8 14 12 14 Z M 8 31 L 92 31 M 37 46 L 24 58.5 L 37 71 M 63 46 L 76 58.5 L 63 71 M 54 44 L 46 73",
-    corner: "M 8 64 L 8 82 Q 8 86 12 86 L 30 86",
-  },
-};
+import { ICONS } from "../lib/icons.js";
 const { name, size = 48 } = Astro.props;
 const icon = ICONS[name];
 ---

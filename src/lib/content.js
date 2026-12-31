@@ -13,11 +13,103 @@ const USE_SANITY = false; // flip to true once Sanity is configured (see sanity.
 
 /* ---------------- LOCAL FALLBACK DATA ---------------- */
 
+// Each service has a card (title, desc, meta), a menu line (short, icon) and its
+// own page at /services/<slug>. `work` lists project slugs to show on that page.
 const SERVICES = [
-  { id: "shopify", title: "Premium Shopify ecommerce", desc: "Strategy, CRO and design for product pages, carts and checkout, built to raise your conversion rate.", meta: "Themes · PDP · CRO" },
-  { id: "saas", title: "SaaS marketing sites", desc: "Marketing sites and product pages that make complex software clear and turn more visitors into signups.", meta: "Marketing · CRO" },
-  { id: "systems", title: "Design systems", desc: "Tokenized, documented component systems your team can ship with, from Figma to production.", meta: "Tokens · Components" },
-  { id: "handoff", title: "Design-to-code handoff", desc: "Pixel-faithful HTML/CSS builds and annotated specs so nothing gets lost between design and dev.", meta: "Figma → HTML" },
+  {
+    id: "shopify", slug: "shopify-plus", icon: "bag",
+    title: "Shopify Plus & CRO", short: "Stores designed to sell more",
+    desc: "Strategy, CRO and design for product pages, carts and checkout, built to raise your conversion rate.", meta: "Themes · PDP · CRO",
+    page: {
+      title: "Shopify Plus Design & CRO | Holland Design Group",
+      description: "Shopify and Shopify Plus store design with conversion up front: product pages, carts, checkout and navigation, designed for the phone first.",
+      headline: "Shopify Plus design, built to convert.",
+      intro: "Your store can look fine and still not convert. I start on the phone screen, look at where shoppers drop off, and fix that first.",
+      includes: [
+        { title: "Product pages", text: "Photos, options, price and the add to cart button, in the order shoppers need them." },
+        { title: "Cart and checkout", text: "Fewer steps and fewer surprises between adding to cart and paying. On Shopify Plus, that includes the checkout pages too." },
+        { title: "Collections and navigation", text: "Menus, filters and search that get people to the right product." },
+        { title: "Conversion audit", text: "A page by page look at your store, with a list of what to fix, in order." },
+      ],
+      steps: [
+        { title: "Look", text: "We go through your analytics and your store on a phone, and find where people leave." },
+        { title: "Design", text: "I design the fixes in Figma, phone first. You see the work as it happens." },
+        { title: "Test", text: "Where you have the traffic for it, we test the new design against the old one." },
+      ],
+      work: ["the-sak", "supergoop", "revo"],
+    },
+  },
+  {
+    id: "saas", slug: "saas-websites", icon: "site",
+    title: "SaaS websites", short: "Complex software made clear",
+    desc: "Marketing sites and product pages that make complex software clear and turn more visitors into signups.", meta: "Marketing · CRO",
+    page: {
+      title: "SaaS Website Design | Holland Design Group",
+      description: "Marketing sites for software companies: homepages, navigation, product and pricing pages that explain what you do and turn visitors into signups.",
+      headline: "SaaS websites that make sense fast.",
+      intro: "Most people who land on your site don't know you yet. They need to see what your software does and who it's for before they'll sign up.",
+      includes: [
+        { title: "Homepage", text: "What you do, who it's for and why it's worth a look, without overwhelming anyone." },
+        { title: "Navigation", text: "Menus built around what people click and what they're trying to find." },
+        { title: "Product and feature pages", text: "One clear idea per section, with the real product on screen." },
+        { title: "Pricing and signup", text: "Plans that are easy to compare and a short path to getting started." },
+      ],
+      steps: [
+        { title: "Look", text: "We look at what gets clicked, what doesn't, and where you want to send people." },
+        { title: "Structure", text: "I sort out the pages and the menu before I touch the visual design." },
+        { title: "Design", text: "I design phone and desktop in Figma, then test against the current site where we can." },
+      ],
+      proof: { text: "For Xero.com, I led the design of a new global navigation. The old menu opened below the fold, so people couldn't see every product without scrolling. The new one won its A/B test and went live on the US site.", href: "/work/xero", label: "Read the Xero project" },
+      workNote: "A new navigation for a site with a lot to explain.",
+      work: ["xero"],
+    },
+  },
+  {
+    id: "systems", slug: "design-systems", icon: "system",
+    title: "Design systems", short: "Reusable parts for your team",
+    desc: "Tokenized, documented component systems your team can ship with, from Figma to production.", meta: "Tokens · Components",
+    page: {
+      title: "Design Systems | Holland Design Group",
+      description: "Design systems for ecommerce and SaaS teams: colors, type and components in Figma, documented so your team can keep building after launch.",
+      headline: "Design systems your team will use.",
+      intro: "When every new page starts from scratch, your site drifts and your team slows down. A design system gives everyone the same set of parts.",
+      includes: [
+        { title: "Foundations", text: "Color, type, spacing and icons, named the same way in Figma and in code." },
+        { title: "Components", text: "Buttons, cards, menus and page sections, with their phone and desktop versions." },
+        { title: "Documentation", text: "Short notes on what each part is for and when to use it." },
+        { title: "Upkeep", text: "On a retainer, I keep the system current as your site grows." },
+      ],
+      steps: [
+        { title: "Collect", text: "I gather what's on your site today and find the duplicates." },
+        { title: "Build", text: "I build the set in Figma, starting with the parts you use most." },
+        { title: "Hand over", text: "I walk your team through it, so they can build pages without me." },
+      ],
+      work: ["juliska", "hat-heaven"],
+    },
+  },
+  {
+    id: "handoff", slug: "design-to-development", icon: "code",
+    title: "Design to development", short: "From Figma to a working site",
+    desc: "Annotated specs and HTML/CSS builds for your developers. If you don't have any, I can manage the build too.", meta: "Figma → Live site",
+    page: {
+      title: "Design to Development | Holland Design Group",
+      description: "Annotated Figma files, HTML and CSS builds and design checks for your developers. No developers? I can manage the build for you.",
+      headline: "From the design to a working site.",
+      intro: "Good designs get lost when developers have to guess. I hand over files that answer their questions, and I stay on to check the build. If you don't have developers, I can manage that part too.",
+      includes: [
+        { title: "Annotated files", text: "Sizes, states and behavior written down in Figma, for phone and desktop." },
+        { title: "HTML and CSS", text: "Key pages or sections built in code, ready for your developers to use." },
+        { title: "Managed build", text: "No developers? I bring in the development help and stay your one contact." },
+        { title: "Design check", text: "I compare the build with the design on real screens and list what to fix before launch." },
+      ],
+      steps: [
+        { title: "Plan", text: "We agree on what gets built, who builds it and what it has to connect to." },
+        { title: "Hand off", text: "The build starts from finished files, and I answer questions as they come up." },
+        { title: "Check", text: "I go through every page on a phone and a desktop before it goes live." },
+      ],
+      work: ["the-sak", "hat-heaven"],
+    },
+  },
 ];
 
 const RETAINER_TIERS = [

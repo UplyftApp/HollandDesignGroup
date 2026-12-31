@@ -9,11 +9,15 @@
   light interior sections alike.
 */
 import { Nav } from "./ui.jsx";
+import { getContent } from "../lib/content.js";
+
+const { services } = await getContent();
+const menu = services.filter((s) => s.slug).map(({ id, slug, title, short, icon }) => ({ id, title, short, icon, href: `/services/${slug}` }));
 ---
 
 <header class="site-header">
   <div class="w-full mx-auto p-2 sm:p-3 max-w-content">
-    <Nav client:load currentPath={Astro.url.pathname} />
+    <Nav client:load currentPath={Astro.url.pathname} services={menu} />
   </div>
 </header>
 

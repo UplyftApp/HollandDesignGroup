@@ -63,3 +63,75 @@ a:focus-visible, button:focus-visible {
 @media (max-width: 767px) {
   body:has([data-sticky-book]) > footer { padding-bottom: 6rem; }
 }
+
+/* Phone menu (MobileMenu.jsx). --from is where it slides in from:
+   "0 100%" is the bottom, "100% 0" is the right. */
+html:has(dialog.menu[open]) { overflow: hidden; }
+.menu {
+  --from: 0 100%;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: theme("colors.brand.ink");
+  translate: var(--from);
+  transition: translate 0.35s cubic-bezier(0.5, 0, 0.8, 0.3), display 0.35s allow-discrete, overlay 0.35s allow-discrete;
+}
+.menu[open] {
+  translate: 0 0;
+  transition-duration: 0.6s;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+.menu::backdrop { background: rgba(22, 22, 26, 0.6); }
+@starting-style {
+  .menu[open] { translate: var(--from); }
+}
+/* Links follow the panel in, one after another, and the rule draws across. */
+.menu[open] .menu-in { animation: menu-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) calc(0.14s + var(--i) * 0.035s) backwards; }
+.menu-rule { height: 1px; background: rgba(255, 255, 255, 0.2); transform-origin: 0 50%; }
+.menu[open] .menu-rule { animation: menu-rule 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.3s backwards; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(36px); } }
+@keyframes menu-rule { from { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .menu { translate: 0 0; }
+  .menu[open] .menu-in, .menu[open] .menu-rule { animation: none; }
+}
+.menu-link span { background: linear-gradient(theme("colors.brand.orange"), theme("colors.brand.orange")) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size 0.3s; }
+.menu-link:hover span, .menu-link:active span, .menu-link[aria-current] span { background-size: 100% 2px; }
+.menu-link:focus-visible { border-radius: 0.75rem; }
+
+/* Main button: black metal, orange edge and arrow. */
+.metal {
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(105deg in oklch, theme("colors.brand.ink") 0%, theme("colors.brand.steel") 40%, theme("colors.brand.ink") 78%) 0 0 / 160% 100%;
+  box-shadow: inset 0 0 0 1.5px theme("colors.brand.orange"), 0 10px 24px -12px rgba(22, 22, 26, 0.6);
+  transition: background-position 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), box-shadow 0.3s;
+}
+.metal:hover { background-position: 100% 0; box-shadow: inset 0 0 0 1.5px theme("colors.brand.orange"), 0 6px 24px -8px rgba(242, 101, 34, 0.5); }
+.metal-light {
+  font-size: 15px;
+  font-weight: 600;
+  color: theme("colors.brand.ink");
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px theme("colors.brand.orange");
+  transition: box-shadow 0.3s;
+}
+.metal-light:hover { box-shadow: inset 0 0 0 1.5px theme("colors.brand.orange"), 0 6px 24px -8px rgba(242, 101, 34, 0.5); }
+.orange-edge { box-shadow: inset 0 0 0 1.5px theme("colors.brand.orange"); }
+.metal-arrow { background: theme("colors.brand.orange"); color: theme("colors.brand.ink"); }
+
+/* Phones: staggered from the left edge. Primary buttons take 80% of the row,
+   secondary 60%. max-content keeps every label on one line. */
+@media (max-width: 639px) {
+  .cta-width { width: 80%; min-width: max-content; max-width: 100%; }
+  .cta-second { width: 60%; }
+  .cta-width > .cta-width { width: 100%; }
+}
